@@ -964,3 +964,38 @@ ul { margin: 0; padding: 0; list-style: none; }
   #ach-filters::-webkit-scrollbar { display: none; }
   .ach-badge-ic { width: 40px; height: 40px; }
 }
+
+/* ---------- الإنجازات: بطاقات متساوية الارتفاع ---------- */
+.ach-card { display: flex; flex-direction: column; }
+.ach-card .ach-body { flex: 1; display: flex; flex-direction: column; }
+.ach-card .ach-body .tag { margin-top: auto; align-self: flex-start; }
+.ach-card .ach-body p { margin-bottom: 16px; }
+
+/* أبرز الإنجازات: بطاقة كبرى ثم عمودان متساويان */
+.feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.feat-grid > .ach-card { height: 100%; }
+.ach-card.is-hero { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.ach-card.is-hero .ach-media { height: clamp(300px, 30vw, 380px); align-self: stretch; grid-template-columns: repeat(2, 1fr); }
+.ach-card.is-hero .ach-media img { object-position: top; }
+.ach-card.is-hero .ach-media button { aspect-ratio: auto; height: 100%; }
+.ach-card.is-hero .ach-body { padding: clamp(24px, 3.4vw, 40px); justify-content: center; }
+.ach-card.is-hero h3 { font-size: clamp(22px, 2.4vw, 28px); }
+.ach-card.is-hero p { font-size: 17px; }
+
+/* شريط طريقة العرض */
+.ach-viewbar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.ach-viewbar-label { font-size: 14px; font-weight: 800; color: var(--ink-mute); }
+#ach-filters { gap: 6px; }
+#ach-filters .chip { padding: 8px 14px; font-size: 14.5px; gap: 7px; }
+
+/* عرض البطاقات */
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: clamp(16px, 2.2vw, 24px); align-items: stretch; }
+.ach-grid > .ach-card { height: 100%; }
+.ach-view-cards .ach-card .ach-media button { aspect-ratio: 16 / 10; }
+
+@media (max-width: 860px) {
+  .feat-grid { grid-template-columns: 1fr; }
+  .ach-card.is-hero { grid-template-columns: 1fr; }
+  .ach-card.is-hero .ach-media { min-height: 0; height: auto; }
+  .ach-card.is-hero .ach-media button { aspect-ratio: 4 / 4.2; height: auto; }
+}
