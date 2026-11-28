@@ -170,11 +170,11 @@ window.HAWAMY_ACHIEVEMENTS = {
       description: "حصل {h:جامع الحوامي} التابع لمركز الوسط على {r:المركز الثالث} في تقديم الخاتمين على مستوى مدينة الرياض."
     },
     {
-      id: "khatimeen-productivity-first",
-      category: "tests", kind: "rank", rank: 1, year: 0, date: "غير مؤرخ",
+      id: "khatimeen-productivity-first-1438",
+      category: "tests", kind: "rank", rank: 1, year: 1438, date: "1438هـ",
       title: "{r:المركز الأول} في إنتاجية اختبارات الخاتمين",
       issuer: "{i:جمعية تحفيظ القرآن بالرياض — مركز الوسط الجنوبي}",
-      description: "حصل {h:جامع حلقات الحوامي} على {r:المركز الأول} في {a:مسابقة الأكثر إنتاجية في اختبارات الخاتمين}."
+      description: "حصل {h:جامع حلقات الحوامي} على {r:المركز الأول} في {a:مسابقة الأكثر إنتاجية في اختبارات الخاتمين} لعام 1438هـ."
     },
     {
       id: "al-ayyaf-gift",
