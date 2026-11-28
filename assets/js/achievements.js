@@ -134,8 +134,9 @@
     if (!featEl) return;
     var f = items.filter(function (x) { return x.featured; }).sort(function (a, b) { return a.featured - b.featured; });
     featEl.textContent = "";
-    f.forEach(function (it) {
+    f.forEach(function (it, i) {
       var c = card(it, true);
+      if (i === 0) c.classList.add("is-hero");
       c.setAttribute("data-reveal", "");
       featEl.appendChild(c);
     });
@@ -144,6 +145,35 @@
 
   /* ---------- التصفية ---------- */
   var current = "all";
+  var VIEW_KEY = "hawamy-ach-view";
+  var view = "timeline";
+  try { if (localStorage.getItem(VIEW_KEY) === "cards") view = "cards"; } catch (e) {}
+  var viewEl = document.getElementById("ach-view");
+  function setupView() {
+    if (!viewEl) return;
+    var btns = Array.prototype.slice.call(viewEl.querySelectorAll("button"));
+    var pill = viewEl.querySelector(".seg-pill");
+    function sync() {
+      btns.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-view") === view ? "true" : "false"); });
+      var a = btns.filter(function (b) { return b.getAttribute("data-view") === view; })[0];
+      if (a && pill) {
+        var pr = viewEl.getBoundingClientRect(), r = a.getBoundingClientRect();
+        pill.style.width = r.width + "px";
+        pill.style.right = (pr.right - r.right) + "px";
+      }
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (view === b.getAttribute("data-view")) return;
+        view = b.getAttribute("data-view");
+        try { localStorage.setItem(VIEW_KEY, view); } catch (e) {}
+        sync(); render();
+      });
+    });
+    window.addEventListener("resize", sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    sync();
+  }
   function buildFilters() {
     var counts = { all: items.length };
     items.forEach(function (it) { counts[it.category] = (counts[it.category] || 0) + 1; });
@@ -162,9 +192,24 @@
   }
 
   /* ---------- الخط الزمني ---------- */
+  /* عرض البطاقات: شبكة واحدة متصلة من الأحدث إلى الأقدم، والسنة على كل بطاقة */
+  function renderCards(list) {
+    var grid = el("div", "ach-grid");
+    grid.setAttribute("data-stagger", "0.05");
+    list.forEach(function (it) {
+      var c = card(it, false);
+      c.setAttribute("data-reveal", "");
+      grid.appendChild(c);
+    });
+    root.appendChild(grid);
+    window.HAWAMY.reveal(root);
+  }
+
   function render() {
     root.textContent = "";
+    root.className = "ach-view-" + view;
     var list = items.filter(function (it) { return current === "all" || it.category === current; }).sort(byYear);
+    if (view === "cards") { renderCards(list); return; }
     var tl = el("div", "timeline");
     var lastYear = null, n = 0;
     list.forEach(function (it) {
@@ -185,6 +230,7 @@
     window.HAWAMY.reveal(root);
   }
 
+  setupView();
   stats();
   featuredList();
   buildFilters();
