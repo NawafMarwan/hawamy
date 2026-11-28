@@ -280,12 +280,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero h1 {
   font-size: clamp(36px, 6.4vw, 72px); font-weight: 900; line-height: 1.22; color: var(--olive-ink);
 }
-.hero h1 .line { display: block; overflow: hidden; padding-block: .04em; }
+.hero h1 .line { display: block; overflow: hidden; padding-block: .04em .3em; margin-bottom: -.26em; }
+.hero h1 .line:last-child { margin-bottom: -.04em; }
 .hero h1 .line > span { display: inline-block; }
 .hero h1 .gold {
   background: linear-gradient(100deg, var(--gold-deep) 0%, #d4b56f 45%, var(--gold-deep) 90%);
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .28em; margin-bottom: -.28em;
   animation: shimmer 6s linear infinite;
 }
 @keyframes shimmer { to { background-position: -200% 0; } }
