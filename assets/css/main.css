@@ -901,3 +901,64 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: #fff; font-weight: 800; font-size: clamp(15px, 1.7vw, 18px); text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
 }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- الإنجازات: ألوان الأسماء (موحّدة في الصفحة) ---------- */
+:root {
+  --tk-a: #87571a; --tk-a-bg: #f6ead2;   /* اسم الجائزة: بنّي ذهبي */
+  --tk-i: #1f6470; --tk-i-bg: #e1eff1;   /* الجهة المانحة: أزرق مخضر */
+  --tk-h: #4d6a1e; --tk-h-bg: #e9f0d8;   /* اسم المجمع: زيتوني أخضر */
+  --tk-r: #973a2d; --tk-r-bg: #f8e4df;   /* المركز والترتيب: عنّابي هادئ */
+}
+.tk {
+  color: var(--c); font-weight: 700; padding: 0 .12em;
+  background: linear-gradient(transparent 64%, var(--bg) 64%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.legend .tk { padding: .1em .55em; border-radius: 6px; background: var(--bg); }
+.tk-a { --c: var(--tk-a); --bg: var(--tk-a-bg); }
+.tk-i { --c: var(--tk-i); --bg: var(--tk-i-bg); }
+.tk-h { --c: var(--tk-h); --bg: var(--tk-h-bg); }
+.tk-r { --c: var(--tk-r); --bg: var(--tk-r-bg); }
+.ach-card h3 .tk { padding: 0 .08em; }
+
+.ach-page { padding-top: clamp(16px, 3vw, 32px); }
+.ach-stats { margin-bottom: clamp(24px, 4vw, 36px); }
+.ach-block { margin-top: clamp(48px, 7vw, 80px); }
+
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px;
+  padding: 14px 18px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line);
+  font-size: 14px; line-height: 1.6; max-width: 820px; margin-inline: auto;
+}
+.legend-title { font-weight: 800; color: var(--ink-mute); }
+
+/* بطاقات «أبرز الإنجازات» */
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(16px, 2.4vw, 24px); align-items: start; }
+.ach-card.is-featured { position: relative; border-color: rgba(179, 149, 86, .45); box-shadow: var(--shadow); }
+.ach-card.is-featured::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; z-index: 1;
+  background: linear-gradient(90deg, var(--olive), var(--gold), var(--olive));
+}
+
+/* رأس البطاقة: الشارة والتاريخ */
+.ach-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.ach-badge { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14.5px; color: var(--olive-ink); }
+.ach-badge-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+.ach-badge-ic svg { width: 24px; height: 24px; }
+.tone-gold .ach-badge-ic { background: linear-gradient(140deg, #f3e3b8, var(--gold)); color: #7a5a1c; }
+.tone-silver .ach-badge-ic { background: linear-gradient(140deg, #f1f2f0, #d3d6d0); color: #5d625b; }
+.tone-bronze .ach-badge-ic { background: linear-gradient(140deg, #f4dfcb, #ddb48e); color: #7c4a22; }
+.tone-olive .ach-badge-ic { background: linear-gradient(140deg, var(--olive-soft), var(--olive)); color: var(--olive-ink); }
+.tone-sand .ach-badge-ic { background: var(--sand); color: var(--gold-deep); }
+.ach-card .ach-body .tag { margin-top: 14px; }
+.ach-card h3 { line-height: 1.6; }
+.ach-issuer { margin-top: 8px; font-size: 14.5px; line-height: 1.9; }
+.ach-card p { line-height: 2; }
+
+.tl-year span.undated { background: var(--ink-mute); }
+@media (max-width: 600px) {
+  .legend { justify-content: flex-start; font-size: 13.5px; }
+  #ach-filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; scroll-snap-type: x proximity; }
+  #ach-filters::-webkit-scrollbar { display: none; }
+  .ach-badge-ic { width: 40px; height: 40px; }
+}
