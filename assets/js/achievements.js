@@ -71,6 +71,7 @@
     var b = badge(it);
     var art = el("article", "ach-card" + (featured ? " is-featured" : ""));
     if (it.images && it.images.length) {
+      art.classList.add("has-media");
       var m = el("div", "ach-media");
       it.images.forEach(function (im, i) {
         var btn = el("button");

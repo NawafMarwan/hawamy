@@ -770,7 +770,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     background-size: 80px 80px;
   }
   .menu-open .main-nav { clip-path: circle(150% at calc(100% - 44px) 34px); visibility: visible; transition: clip-path .7s var(--ease), visibility 0s; }
-  .main-nav ul { flex-direction: column; gap: 6px; }
+  .main-nav ul { flex-direction: column; gap: 6px; padding-inline-start: 16px; }
   .main-nav li { opacity: 0; transform: translateY(16px); transition: opacity .4s, transform .5s var(--ease); }
   .menu-open .main-nav li { opacity: 1; transform: none; }
   .menu-open .main-nav li:nth-child(1) { transition-delay: .15s; }
@@ -778,7 +778,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .menu-open .main-nav li:nth-child(3) { transition-delay: .25s; }
   .menu-open .main-nav li:nth-child(4) { transition-delay: .3s; }
   .menu-open .main-nav li:nth-child(5) { transition-delay: .35s; }
-  .main-nav ul a { font-size: 24px; font-weight: 800; padding: 14px 18px; border-radius: 16px; color: var(--olive-ink); }
+  .main-nav ul a { font-size: 24px; font-weight: 800; padding: 14px 22px; border-radius: 16px; color: var(--olive-ink); }
   .main-nav .nav-extra a::after { display: none; }
   .main-nav .nav-extra .btn { display: flex; padding: 12px 26px; font-size: 17px; border-radius: 999px; }
   .main-nav .nav-extra .btn-ghost { color: var(--olive-ink); }
@@ -974,11 +974,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* أبرز الإنجازات: بطاقة كبرى ثم عمودان متساويان */
 .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .feat-grid > .ach-card { height: 100%; }
-.ach-card.is-hero { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.ach-card.is-hero { grid-column: 1 / -1; }
+.ach-card.is-hero.has-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.ach-card.is-hero:not(.has-media) { isolation: isolate; }
+.ach-card.is-hero:not(.has-media)::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: min(46%, 520px); z-index: -1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23b39556' stroke-width='1'%3E%3Cpath d='M40 8l9.4 22.6L72 40l-22.6 9.4L40 72l-9.4-22.6L8 40l22.6-9.4z'/%3E%3Cpath d='M17.4 17.4L40 26.8l22.6-9.4-9.4 22.6 9.4 22.6L40 53.2l-22.6 9.4 9.4-22.6z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px; opacity: .22;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 70%); mask-image: linear-gradient(to left, transparent, #000 70%);
+}
+.ach-card.is-hero:not(.has-media) .ach-body { max-width: 760px; }
 .ach-card.is-hero .ach-media { height: clamp(300px, 30vw, 380px); align-self: stretch; grid-template-columns: repeat(2, 1fr); }
 .ach-card.is-hero .ach-media img { object-position: top; }
 .ach-card.is-hero .ach-media button { aspect-ratio: auto; height: 100%; }
 .ach-card.is-hero .ach-body { padding: clamp(24px, 3.4vw, 40px); justify-content: center; }
+.ach-card.is-hero .ach-badge-ic { width: 52px; height: 52px; border-radius: 16px; }
+.ach-card.is-hero .ach-badge-ic svg { width: 28px; height: 28px; }
 .ach-card.is-hero h3 { font-size: clamp(22px, 2.4vw, 28px); }
 .ach-card.is-hero p { font-size: 17px; }
 
@@ -995,7 +1006,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 860px) {
   .feat-grid { grid-template-columns: 1fr; }
-  .ach-card.is-hero { grid-template-columns: 1fr; }
+  .ach-card.is-hero.has-media { grid-template-columns: 1fr; }
+  .ach-card.is-hero:not(.has-media)::after { width: 100%; opacity: .12; }
   .ach-card.is-hero .ach-media { min-height: 0; height: auto; }
   .ach-card.is-hero .ach-media button { aspect-ratio: 4 / 4.2; height: auto; }
 }
