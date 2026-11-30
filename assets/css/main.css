@@ -999,3 +999,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .ach-card.is-hero .ach-media { min-height: 0; height: auto; }
   .ach-card.is-hero .ach-media button { aspect-ratio: 4 / 4.2; height: auto; }
 }
+
+/* إن بقيت بطاقة منفردة في آخر «أبرز الإنجازات» تمتد بعرض الصف */
+.feat-grid > .ach-card:not(.is-hero):last-child:nth-child(even) { grid-column: 1 / -1; }
