@@ -37,11 +37,7 @@ window.HAWAMY_ACHIEVEMENTS = {
       category: "ramadan", kind: "medal", year: 1447, date: "1447هـ", featured: 1,
       title: "{a:وسام التميز} في معايير الدورات المكثفة",
       issuer: "{i:جمعية مكنون لتحفيظ القرآن الكريم}",
-      description: "حصلت {h:الدورة الرمضانية المكثفة الرابعة عشرة} بمجمع الحوامي على {a:وسام التميز} في {a:مسابقة معايير الدورات المكثفة} على مستوى مجمعات {i:جمعية مكنون}.",
-      images: [
-        { src: "assets/img/achievements/excellence-medal-1447.webp", alt: "وسام التميز — الدورة الرمضانية المكثفة الرابعة عشرة" },
-        { src: "assets/img/achievements/ramadan-courses-1447.webp", thumb: "assets/img/achievements/ramadan-courses-1447-thumb.webp", alt: "قائمة الدورات الرمضانية المميزة لعام 1447هـ — جمعية مكنون" }
-      ]
+      description: "حصلت {h:الدورة الرمضانية المكثفة الرابعة عشرة} بمجمع الحوامي على {a:وسام التميز} في {a:مسابقة معايير الدورات المكثفة} على مستوى مجمعات {i:جمعية مكنون}."
     },
     {
       id: "maknon-medal-1445",
