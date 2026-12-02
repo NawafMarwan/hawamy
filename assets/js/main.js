@@ -221,6 +221,23 @@
     });
   });
 
+  /* ---------- عناصر مؤقتة: تظهر حتى data-until، ويمكن إغلاقها ---------- */
+  $$("[data-until]").forEach(function (box) {
+    var until = Date.parse(box.getAttribute("data-until"));
+    var key = box.getAttribute("data-dismiss-key");
+    var dismissed = false;
+    try { dismissed = !!(key && localStorage.getItem(key)); } catch (e) {}
+    if (isNaN(until) || Date.now() >= until || dismissed) { box.parentNode.removeChild(box); return; }
+    box.hidden = false;
+    $$("[data-dismiss]", box).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        try { if (key) localStorage.setItem(key, "1"); } catch (e) {}
+        box.classList.add("is-closing");
+        setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 450);
+      });
+    });
+  });
+
   /* ---------- زر العودة للأعلى ---------- */
   $$("[data-to-top]").forEach(function (b) {
     b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });

@@ -1014,3 +1014,65 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* إن بقيت بطاقة منفردة في آخر «أبرز الإنجازات» تمتد بعرض الصف */
 .feat-grid > .ach-card:not(.is-hero):last-child:nth-child(even) { grid-column: 1 / -1; }
+
+/* ---------- إعلان «إنجاز جديد» (الرئيسية) وبطاقته (الإنجازات) ---------- */
+.spot-tag {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  padding: 5px 14px 5px 12px; border-radius: 999px; background: var(--olive-deep); color: #fff;
+  font-size: 13.5px; font-weight: 800;
+}
+.spot-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.spot-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); animation: spot-pulse 1.8s ease-out infinite; }
+@keyframes spot-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3); opacity: 0; } }
+
+.announce { padding-top: clamp(14px, 2.4vw, 22px); animation: announce-in .8s var(--ease) both; }
+.announce.is-closing { animation: announce-out .45s var(--ease) forwards; }
+@keyframes announce-in { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes announce-out { to { opacity: 0; transform: translateY(-14px); } }
+.announce-card {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: clamp(16px, 3vw, 32px);
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 3vw, 28px); border-radius: var(--radius-lg);
+  background: linear-gradient(110deg, var(--paper), var(--gold-soft) 60%, #efe0b9);
+  border: 1px solid rgba(179, 149, 86, .45); box-shadow: var(--shadow);
+}
+.announce-card .pattern-bg { position: absolute; inset: 0; z-index: -1; opacity: .22; -webkit-mask-image: linear-gradient(to left, transparent 30%, #000); mask-image: linear-gradient(to left, transparent 30%, #000); }
+.announce-img {
+  flex-shrink: 0; width: clamp(84px, 11vw, 120px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 14px 30px -14px rgba(76, 74, 48, .7); cursor: zoom-in; transition: transform .5s var(--ease-spring);
+}
+.announce-img:hover { transform: rotate(-2deg) scale(1.04); }
+.announce-img img { width: 100%; height: 100%; object-fit: cover; }
+.announce-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-inline-end: 36px; }
+.announce-body h2 { font-size: clamp(18px, 2.2vw, 24px); font-weight: 900; color: var(--olive-ink); line-height: 1.5; }
+.announce-body .hl { color: var(--tk-a); background: linear-gradient(transparent 62%, rgba(255, 255, 255, .7) 62%); }
+.announce-body p { font-size: 15.5px; color: var(--ink-soft); line-height: 1.8; }
+.announce-body .btn { width: fit-content; margin-top: 4px; }
+.announce-close {
+  position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .7); color: var(--olive-ink); border: 1px solid var(--line); transition: background-color .25s;
+}
+.announce-close:hover { background: #fff; }
+.announce-close svg { width: 18px; height: 18px; }
+
+/* بطاقة «إنجاز جديد» في صفحة الإنجازات */
+.spotlight { margin-bottom: clamp(28px, 4vw, 44px); }
+.spot-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 44px); align-items: center;
+  padding: clamp(18px, 3vw, 32px); border-radius: var(--radius-lg); overflow: hidden; isolation: isolate;
+  background: linear-gradient(120deg, var(--paper), var(--gold-soft)); border: 1px solid rgba(179, 149, 86, .5); box-shadow: var(--shadow-lg);
+}
+.spot-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--olive), var(--gold), var(--olive)); }
+.spot-img { border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 50px -22px rgba(76, 74, 48, .75); cursor: zoom-in; transition: transform .6s var(--ease); }
+.spot-img:hover { transform: scale(1.02) rotate(-1deg); }
+.spot-img img { width: 100%; height: auto; }
+.spot-body { display: flex; flex-direction: column; gap: 12px; }
+.spot-body h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 900; color: var(--olive-ink); line-height: 1.5; }
+.spot-body p { font-size: 17.5px; line-height: 2; color: var(--ink-soft); }
+
+@media (max-width: 700px) {
+  .announce-card { align-items: flex-start; }
+  .announce-body p { font-size: 14.5px; }
+  .announce-body h2 { font-size: 17px; }
+  .spot-card { grid-template-columns: 1fr; }
+  .spot-img { max-width: 260px; margin-inline: auto; }
+}
