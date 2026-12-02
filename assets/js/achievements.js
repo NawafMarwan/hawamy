@@ -231,7 +231,41 @@
     window.HAWAMY.reveal(root);
   }
 
+  /* ---------- إنجاز جديد (مؤقت حتى تاريخ spotlight.until) ---------- */
+  function spotlight() {
+    var box = document.getElementById("ach-spotlight");
+    if (!box) return;
+    var now = Date.now();
+    var it = items.filter(function (x) { return x.spotlight && now < Date.parse(x.spotlight.until); })[0];
+    if (!it) { box.hidden = true; return; }
+    var sp = it.spotlight;
+    var art = el("article", "spot-card");
+    art.setAttribute("data-reveal", "zoom");
+    var fig = el("button", "spot-img");
+    fig.type = "button";
+    fig.setAttribute("aria-label", "تكبير صورة الإنجاز");
+    var img = el("img");
+    img.src = sp.thumb || sp.image; img.alt = sp.alt || ""; img.decoding = "async"; img.draggable = false;
+    fig.appendChild(img);
+    fig.addEventListener("click", function () { window.HAWAMY.lightbox([{ type: "image", src: sp.image, caption: sp.alt || "" }], 0); });
+    art.appendChild(fig);
+    var body = el("div", "spot-body");
+    var tag = el("span", "spot-tag"); tag.appendChild(el("span", "spot-dot")); tag.appendChild(document.createTextNode("إنجاز جديد"));
+    body.appendChild(tag);
+    body.appendChild(rich("h2", null, it.title));
+    body.appendChild(rich("div", "ach-issuer", it.issuer));
+    body.appendChild(rich("p", null, it.description));
+    var d = el("span", "ach-date"); d.innerHTML = ICON.cal; d.appendChild(document.createTextNode(it.date || ""));
+    body.appendChild(d);
+    art.appendChild(body);
+    box.textContent = "";
+    box.appendChild(art);
+    box.hidden = false;
+    if (location.hash === "#ach-spotlight") setTimeout(function () { box.scrollIntoView({ block: "start" }); }, 60);
+  }
+
   setupView();
+  spotlight();
   stats();
   featuredList();
   buildFilters();

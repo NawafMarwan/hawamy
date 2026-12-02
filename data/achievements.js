@@ -16,6 +16,8 @@
    - date: التاريخ كما يظهر للزائر.
    - featured: رقم يضع الإنجاز في «أبرز الإنجازات» بهذا الترتيب.
    - images: صور الدرع داخل assets/img/achievements/ (اختياري).
+   - spotlight: { until, image, thumb, alt } يعرض الإنجاز مؤقتًا في بطاقة
+       «إنجاز جديد» مع صورته حتى التاريخ until، ثم يعود بطاقة عادية تلقائيًا.
 
    التلوين داخل العنوان والجهة والوصف:
      {a:...} اسم الجائزة أو المسابقة
@@ -32,6 +34,19 @@ window.HAWAMY_ACHIEVEMENTS = {
     thanks: "الشكر والمشاركات"
   },
   items: [
+    {
+      id: "maknon-thanks-medal-1447",
+      category: "excellence", kind: "medal", year: 1447, date: "1447هـ",
+      title: "{a:وسام الشكر} — فئة المجمعات التعليمية",
+      issuer: "{i:جمعية مكنون لتحفيظ القرآن الكريم}",
+      description: "بحمد الله وتوفيقه حصل {h:المجمع} على {a:وسام الشكر} من {i:جمعية مكنون} لتميزه في {a:مسابقة وسام مكنون} لعام 1447هـ.",
+      spotlight: {
+        until: "2027-01-02T00:00:00+03:00",
+        image: "assets/img/achievements/maknon-thanks-medal-1447.webp",
+        thumb: "assets/img/achievements/maknon-thanks-medal-1447-thumb.webp",
+        alt: "وسام الشكر من جمعية مكنون — مجمع تعليمي لعام 1447هـ"
+      }
+    },
     {
       id: "excellence-medal-1447",
       category: "ramadan", kind: "medal", year: 1447, date: "1447هـ", featured: 1,
