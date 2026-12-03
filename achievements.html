@@ -1,11 +1,25 @@
 <!doctype html>
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  صفحة الإنجازات (hawamy.org/achievements). الهيكل فقط هنا؛ الدروع نفسها تُكتب في data/achievements.js وتبنيها assets/js/achievements.js.
+
+  تنبيه: الهيدر والفوتر وأغلب وسوم <head> مكررة بنفس النص في الصفحات الأربع
+  (index / achievements / media / 404). أي تعديل عليها يجب أن يُنقل إلى الأربع.
+  ═══════════════════════════════════════════════════════════════════
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- سياسة أمان المحتوى (CSP): تمنع المتصفح من تشغيل أي سكربت أو تحميل أي ملف
+     إلا من الموقع نفسه، والاستثناء الوحيد يوتيوب (صور i.ytimg.com، ومشغّل youtube-nocookie.com).
+     لذلك: لا سكربتات داخل الصفحة، ولا style="" على العناصر، ولا مكتبات أو خطوط خارجية.
+     إن أضفت خدمة خارجية (خريطة مثلًا) فيجب إضافة نطاقها هنا وإلا ستُحجب. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
+<!-- العنوان والوصف ووسوم المشاركة (Open Graph): ما يظهر في نتائج جوجل وعند
+     مشاركة الرابط في واتساب وتويتر. canonical يحدد الرابط الرسمي بصيغة www. -->
 <title>الإنجازات | مجمع حلقات جامع الحوامي</title>
 <meta name="description" content="إنجازات مجمع حلقات جامع الحوامي: أوسمة جمعية مكنون، ودروع التميز، والمراكز الأولى في الدورات الرمضانية والاختبارات والمسابقات القرآنية منذ 1429هـ.">
 <link rel="canonical" href="https://www.hawamy.org/achievements">
@@ -22,16 +36,24 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<!-- أيقونة الموقع في تبويب المتصفح وعلى شاشة الجوال، وملف التطبيق (site.webmanifest) -->
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<!-- الخط والتصميم. ‎?v=‎ رقم إصدار: ارفعه (في الصفحات الأربع) بعد أي تعديل على
+     ملفات CSS أو JS حتى يحمّل الزوار النسخة الجديدة بدل المخزنة في متصفحاتهم. -->
 <link rel="preload" href="assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=13">
+<link rel="stylesheet" href="assets/css/main.css?v=14">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="progress" aria-hidden="true"></div>
+<!-- ════════ الهيدر (مكرر في الصفحات الأربع) ════════
+     - الرابط النشط عليه aria-current="page" (يختلف في كل صفحة).
+     - [data-hijri]: يملؤه main.js بالتاريخ الهجري (الكامل للشاشات الكبيرة والمختصر للصغيرة).
+     - .nav-extra: زرّا الدعم والاتصال، يظهران داخل قائمة الجوال فقط.
+     - .menu-toggle: زر القائمة في الجوال (أقل من 940px). -->
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="مجمع حلقات جامع الحوامي — الصفحة الرئيسية">
@@ -71,9 +93,13 @@
 
   <section class="section ach-page" aria-label="الإنجازات">
     <div class="container">
+      <!-- الحاويات التالية فارغة هنا عمدًا: يملؤها achievements.js من data/achievements.js
+           ach-spotlight: «إنجاز جديد» المؤقت | ach-stats: الأرقام | ach-featured: أبرز الإنجازات
+           ach-view: زر طريقة العرض | ach-filters: التصفية | achievements: سجل الدروع -->
       <div class="spotlight" id="ach-spotlight" hidden></div>
       <div class="stats ach-stats" id="ach-stats" data-stagger="0.08"></div>
 
+      <!-- دليل الألوان: نفس أصناف .tk-* التي تلوّن الأسماء داخل البطاقات -->
       <div class="legend" data-reveal="fade" aria-label="دليل الألوان">
         <span class="legend-title">دليل الألوان:</span>
         <span class="tk tk-a">اسم الجائزة</span>
@@ -110,6 +136,9 @@
   </section>
 </main>
 
+<!-- ════════ الفوتر (مكرر في الصفحات الأربع) ════════
+     id="contact": وجهة رابط «تواصل معنا» في القائمة.
+     [data-hijri-year]: سنة حقوق النشر، يحدّثها main.js تلقائيًا. -->
 <footer class="site-footer" id="contact">
   <div class="pattern-bg" aria-hidden="true"></div>
   <div class="container">
@@ -150,8 +179,10 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=13" defer></script>
-<script src="data/achievements.js?v=13" defer></script>
-<script src="assets/js/achievements.js?v=13" defer></script>
+<!-- السكربتات: main.js أولًا دائمًا (تعتمد عليه بقية السكربتات)، ثم بيانات الصفحة
+     ثم سكربتها. defer: تُنفَّذ بعد قراءة الصفحة فلا تبطئ ظهورها. -->
+<script src="assets/js/main.js?v=14" defer></script>
+<script src="data/achievements.js?v=14" defer></script>
+<script src="assets/js/achievements.js?v=14" defer></script>
 </body>
 </html>

@@ -1,11 +1,25 @@
 <!doctype html>
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  الصفحة الرئيسية (hawamy.org/). محتواها مكتوب هنا مباشرة، عدا التاريخ الهجري والعدّادات والإعلان المؤقت التي يشغّلها main.js.
+
+  تنبيه: الهيدر والفوتر وأغلب وسوم <head> مكررة بنفس النص في الصفحات الأربع
+  (index / achievements / media / 404). أي تعديل عليها يجب أن يُنقل إلى الأربع.
+  ═══════════════════════════════════════════════════════════════════
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- سياسة أمان المحتوى (CSP): تمنع المتصفح من تشغيل أي سكربت أو تحميل أي ملف
+     إلا من الموقع نفسه، والاستثناء الوحيد يوتيوب (صور i.ytimg.com، ومشغّل youtube-nocookie.com).
+     لذلك: لا سكربتات داخل الصفحة، ولا style="" على العناصر، ولا مكتبات أو خطوط خارجية.
+     إن أضفت خدمة خارجية (خريطة مثلًا) فيجب إضافة نطاقها هنا وإلا ستُحجب. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
+<!-- العنوان والوصف ووسوم المشاركة (Open Graph): ما يظهر في نتائج جوجل وعند
+     مشاركة الرابط في واتساب وتويتر. canonical يحدد الرابط الرسمي بصيغة www. -->
 <title>مجمع حلقات جامع الحوامي | لتعليم القرآن الكريم — منفوحة، الرياض</title>
 <meta name="description" content="مجمع حلقات جامع الحوامي بحي منفوحة في الرياض، تأسس عام 1421هـ تحت إشراف جمعية مكنون، ويضم أكثر من 360 طالبًا في 20 حلقة لتعليم القرآن الكريم وتحفيظه.">
 <link rel="canonical" href="https://www.hawamy.org/">
@@ -22,12 +36,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<!-- أيقونة الموقع في تبويب المتصفح وعلى شاشة الجوال، وملف التطبيق (site.webmanifest) -->
 <link rel="icon" href="assets/img/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<!-- الخط والتصميم. ‎?v=‎ رقم إصدار: ارفعه (في الصفحات الأربع) بعد أي تعديل على
+     ملفات CSS أو JS حتى يحمّل الزوار النسخة الجديدة بدل المخزنة في متصفحاتهم. -->
 <link rel="preload" href="assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=13">
+<link rel="stylesheet" href="assets/css/main.css?v=14">
+<!-- بيانات منظَّمة لجوجل (Schema.org): تعرّف المجمع كمؤسسة تعليمية باسمه
+     وعنوانه ورقمه. ليست سكربتًا ينفَّذ (نوعها application/ld+json) فلا تمنعها CSP. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"مجمع حلقات جامع الحوامي","alternateName":"مدرسة جامع الحوامي لتعليم القرآن الكريم","url":"https://www.hawamy.org/","logo":"https://www.hawamy.org/assets/img/brand/icon-512.png","image":"https://www.hawamy.org/assets/img/brand/og-image.jpg","telephone":"+966554114535","email":"hawamyquran@gmail.com","address":{"@type":"PostalAddress","streetAddress":"جامع الحوامي، حي منفوحة","addressLocality":"الرياض","addressCountry":"SA"},"hasMap":"https://maps.app.goo.gl/iginD6j2pFPySs9SA","parentOrganization":{"@type":"Organization","name":"الجمعية الخيرية لتحفيظ القرآن الكريم بالرياض (مكنون)"}}
 </script>
@@ -35,6 +54,11 @@
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="progress" aria-hidden="true"></div>
+<!-- ════════ الهيدر (مكرر في الصفحات الأربع) ════════
+     - الرابط النشط عليه aria-current="page" (يختلف في كل صفحة).
+     - [data-hijri]: يملؤه main.js بالتاريخ الهجري (الكامل للشاشات الكبيرة والمختصر للصغيرة).
+     - .nav-extra: زرّا الدعم والاتصال، يظهران داخل قائمة الجوال فقط.
+     - .menu-toggle: زر القائمة في الجوال (أقل من 940px). -->
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="مجمع حلقات جامع الحوامي — الصفحة الرئيسية">
@@ -83,6 +107,8 @@
   </section>
 
   <!-- ============ الواجهة ============ -->
+  <!-- data-hero و d1…d6: حركة ظهور عناصر الواجهة بالتتابع عند فتح الصفحة.
+       canvas#particles: الجسيمات الذهبية يرسمها main.js. -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
       <div class="blob b1"></div><div class="blob b2"></div>
@@ -129,6 +155,8 @@
   </section>
 
   <!-- ============ الإحصاءات ============ -->
+  <!-- data-count: رقم يعدّه main.js تصاعديًا عند ظهوره.
+       data-years-since="1421": يحسب main.js سنوات العطاء من سنة التأسيس تلقائيًا. -->
   <div class="stats-wrap">
     <div class="container">
       <div class="stats" data-reveal data-stagger="0.1">
@@ -175,6 +203,8 @@
         <span class="eyebrow">مقطع تعريفي</span>
         <h2 class="section-title" id="video-title">تعرّف على <span class="accent">المجمع</span></h2>
       </div>
+      <!-- data-yt: معرّف مقطع يوتيوب (الجزء بعد youtu.be/). لتغيير المقطع غيّر المعرّف
+           في data-yt وفي رابطَي الصورة (img و data-fallback). -->
       <div class="video-card" data-reveal="zoom">
         <button class="video-poster" type="button" data-yt="RvRJ1FFgDUw" data-yt-title="التعريف بمجمع حلقات جامع الحوامي" aria-label="تشغيل المقطع التعريفي بمجمع حلقات جامع الحوامي">
           <img src="https://i.ytimg.com/vi/RvRJ1FFgDUw/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/RvRJ1FFgDUw/hqdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
@@ -283,6 +313,9 @@
   </section>
 </main>
 
+<!-- ════════ الفوتر (مكرر في الصفحات الأربع) ════════
+     id="contact": وجهة رابط «تواصل معنا» في القائمة.
+     [data-hijri-year]: سنة حقوق النشر، يحدّثها main.js تلقائيًا. -->
 <footer class="site-footer" id="contact">
   <div class="pattern-bg" aria-hidden="true"></div>
   <div class="container">
@@ -323,6 +356,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=13" defer></script>
+<!-- السكربتات: main.js أولًا دائمًا (تعتمد عليه بقية السكربتات)، ثم بيانات الصفحة
+     ثم سكربتها. defer: تُنفَّذ بعد قراءة الصفحة فلا تبطئ ظهورها. -->
+<script src="assets/js/main.js?v=14" defer></script>
 </body>
 </html>
