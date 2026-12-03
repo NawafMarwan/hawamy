@@ -1,10 +1,27 @@
-/* صفحة المحتوى المرئي: ألبومات حسب السنة/المناسبة + مقاطع يوتيوب + عارض */
+/* =====================================================================
+   media.js — صفحة «المحتوى المرئي» (media.html)
+   ---------------------------------------------------------------------
+   يقرأ البيانات من data/media.js (window.HAWAMY_MEDIA) ويبني:
+     - تبويبين: «الألبومات» و«المقاطع» (#media-tabs)
+     - أزرار تصفية حسب السنة والمناسبة (#year-filters و #occ-filters)
+     - الألبومات مجمّعة حسب السنة، وعند فتح ألبوم تظهر صوره في شبكة
+     - فتح الصور والمقاطع في العارض (HAWAMY.lightbox من main.js)
+
+   فتح ألبوم يغيّر الرابط إلى ‎#album=المعرّف‎، فيعمل زر الرجوع في المتصفح،
+   ويمكن مشاركة رابط ألبوم مباشرة.
+
+   يعتمد على main.js (يجب تحميله قبله): HAWAMY.el / reveal / movePill / lightbox
+   لإضافة صور أو مقاطع: عدّل data/media.js فقط، لا هذا الملف.
+   ===================================================================== */
 (function () {
   "use strict";
   var DATA = window.HAWAMY_MEDIA;
   var root = document.getElementById("media-root");
-  if (!DATA || !root) return;
+  if (!DATA || !root) return; // لسنا في صفحة المحتوى المرئي
 
+  var el = window.HAWAMY.el;
+
+  // أيقونات SVG ثابتة (نصوص من عندنا، لذا innerHTML آمن هنا).
   var I = {
     img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
     vid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>',
@@ -13,19 +30,20 @@
     soon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>'
   };
 
+  // year: 0 في البيانات = محتوى عام غير مرتبط بسنة، يظهر أولًا بهذا العنوان.
   var GENERAL = "عن المجمع";
   function yKey(y) { return y ? y : 99999; }
   var albums = DATA.albums.slice().sort(function (a, b) { return yKey(b.year) - yKey(a.year); });
+
+  // حالة الصفحة: التبويب المختار، والسنة والمناسبة المختارتان للتصفية.
   var state = { tab: "albums", year: "all", occasion: "all" };
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
+  /* ---------- أدوات صغيرة ---------- */
   function ytThumb(id) { return "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg"; }
   function thumbOf(it) { return it.type === "youtube" ? ytThumb(it.id) : (it.thumb || it.src); }
+
+  // صورة تُحمَّل عند الاقتراب من الشاشة (loading=lazy)، وتظهر بتلاشٍ بعد التحميل
+  // (الصنف .loaded يجعل شفافيتها 1 في main.css).
   function lazyImg(src, alt) {
     var img = el("img");
     img.alt = alt || ""; img.loading = "lazy"; img.decoding = "async"; img.draggable = false;
@@ -39,8 +57,10 @@
       return (state.year === "all" || String(a.year) === state.year) && (state.occasion === "all" || a.occasion === state.occasion);
     });
   }
+  // إزالة ‎#album=…‎ من الرابط دون إضافة خطوة في سجل المتصفح.
+  function clearHash() { if (location.hash) history.replaceState(null, "", location.pathname); }
 
-  /* ---------- أزرار التبويب والتصفية ---------- */
+  /* ---------- التبويبات والتصفية ---------- */
   var tabs = document.getElementById("media-tabs");
   var yearF = document.getElementById("year-filters");
   var occF = document.getElementById("occ-filters");
@@ -48,28 +68,26 @@
 
   function setupTabs() {
     var btns = Array.prototype.slice.call(tabs.querySelectorAll("button"));
-    var pill = tabs.querySelector(".seg-pill");
     function move() {
-      var active = btns.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0];
-      if (!active || !pill) return;
-      var pr = tabs.getBoundingClientRect(), r = active.getBoundingClientRect();
-      pill.style.width = r.width + "px";
-      pill.style.right = (pr.right - r.right) + "px";
+      window.HAWAMY.movePill(tabs, btns.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0]);
     }
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         state.tab = b.getAttribute("data-tab");
         btns.forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
         move();
-        if (location.hash) history.replaceState(null, "", location.pathname);
+        clearHash();
         render();
       });
     });
     window.addEventListener("resize", move);
+    // ننتظر الخط لأن عرض الأزرار يتغير بعد تحميله.
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(move);
     move();
   }
 
+  // بناء صف أزرار تصفية. يُخفى الصف كله إن لم يكن فيه إلا خيار واحد.
+  // container: عنصر الأزرار، values: القيم، labels: دالة اسم الزر، key: "year" أو "occasion"
   function chips(container, values, labels, key) {
     container.textContent = "";
     var counts = { all: 0 };
@@ -85,7 +103,7 @@
       b.addEventListener("click", function () {
         state[key] = v;
         chips(container, values, labels, key);
-        if (location.hash) history.replaceState(null, "", location.pathname);
+        clearHash();
         render();
       });
       container.appendChild(b);
@@ -112,6 +130,8 @@
     return e;
   }
 
+  // تجميع قائمة حسب السنة: عنوان لكل سنة ثم شبكتها.
+  // fn.countLabel(قائمة_السنة) نص العدد بجانب العنوان، و fn.grid(قائمة_السنة) يبني الشبكة.
   function groupByYear(list, fn) {
     var frag = document.createDocumentFragment();
     var years = [];
@@ -130,6 +150,7 @@
     return frag;
   }
 
+  // بطاقة ألبوم: غلاف + عدد الصور/المقاطع + العنوان. الضغط يفتح الألبوم.
   function albumCard(a) {
     var imgs = a.items.filter(function (i) { return i.type !== "youtube"; }).length;
     var vids = a.items.length - imgs;
@@ -153,6 +174,8 @@
     return b;
   }
 
+  // شبكة صور/مقاطع. captionFallback: نص يظهر في العارض للصور التي ليس لها تعليق
+  // (اسم الألبوم والمناسبة).
   function galleryGrid(items, captionFallback) {
     var g = el("div", "gallery");
     g.setAttribute("data-stagger", "0.05");
@@ -187,6 +210,7 @@
     }));
   }
 
+  // تبويب «المقاطع»: كل مقاطع يوتيوب من كل الألبومات المطابقة للتصفية.
   function renderVideos() {
     var vids = [];
     filtered().forEach(function (a) {
@@ -202,9 +226,10 @@
     }));
   }
 
+  // داخل ألبوم: عنوانه وزر الرجوع ثم شبكة صوره.
   function renderAlbum(id) {
     var a = albums.filter(function (x) { return x.id === id; })[0];
-    if (!a) { history.replaceState(null, "", location.pathname); render(); return; }
+    if (!a) { clearHash(); render(); return; } // رابط ألبوم غير موجود: نعود للقائمة
     var head = el("div", "album-view-head");
     head.setAttribute("data-reveal", "fade");
     var t = el("div");
@@ -214,29 +239,35 @@
     back.type = "button";
     back.innerHTML = I.back;
     back.appendChild(document.createTextNode("كل الألبومات"));
-    back.addEventListener("click", function () { history.length > 1 && /album=/.test(location.hash) ? history.back() : (location.hash = ""); });
+    back.addEventListener("click", function () {
+      // إن جاء الزائر من قائمة الألبومات نرجع خطوة في السجل، وإلا نمسح الرابط.
+      if (history.length > 1 && /album=/.test(location.hash)) history.back();
+      else location.hash = "";
+    });
     head.appendChild(t);
     head.appendChild(back);
     root.appendChild(head);
     root.appendChild(galleryGrid(a.items, a.title + (DATA.occasions[a.occasion] ? " · " + DATA.occasions[a.occasion] : "")));
   }
 
+  // نقطة البداية لكل إعادة رسم: تقرر ماذا يُعرض حسب الرابط والتبويب.
   function render() {
     root.textContent = "";
     var m = /album=([^&]+)/.exec(location.hash);
     var inAlbum = !!m;
-    filtersWrap.classList.toggle("is-hidden", inAlbum);
-    tabs.parentNode.hidden = inAlbum;
-    if (filtersWrap.classList.contains("is-hidden")) filtersWrap.hidden = true; else setupFilters();
+    tabs.parentNode.hidden = inAlbum;              // داخل الألبوم: لا تبويبات
+    if (inAlbum) filtersWrap.hidden = true;        // ولا تصفية
+    else setupFilters();
     if (inAlbum) renderAlbum(decodeURIComponent(m[1]));
     else if (state.tab === "videos") renderVideos();
     else renderAlbums();
     window.HAWAMY.reveal(root);
   }
 
+  // تغيّر ‎#album=…‎ (فتح ألبوم أو الرجوع): نعيد الرسم ونصعد لبداية القسم إن لزم.
   window.addEventListener("hashchange", function () {
     render();
-    var top = document.getElementById("media").getBoundingClientRect().top + window.scrollY - 90;
+    var top = document.getElementById("media").getBoundingClientRect().top + window.scrollY - 90; // 90 ≈ ارتفاع الهيدر
     if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
   });
 

@@ -1,3 +1,5 @@
+# security.txt — معيار عالمي (RFC 9116) يدل الباحثين الأمنيين على طريقة الإبلاغ عن ثغرة.
+# مهم: جدّد تاريخ Expires قبل انتهائه (سنة واحدة كحد أقصى من تاريخ التحديث).
 Contact: mailto:hawamyquran@gmail.com
 Expires: 2027-11-19T00:00:00.000Z
 Preferred-Languages: ar, en
