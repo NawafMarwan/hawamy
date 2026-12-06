@@ -530,6 +530,98 @@ footer{
   .zq-announce p{ font-size:14px; }
 }
 @media (prefers-reduced-motion: reduce){ .zq-announce, .zq-announce .zq-dot::after{ animation:none; } }
+
+/* ===== سجل الإنجازات (zaaqi/ach-list.js) — مضاف في نسخة الحوامي فقط؛ كل الأصناف تبدأ بـ zl- ===== */
+#zlAch{ margin-top:56px; }
+.zl-intro{ color:var(--ink-soft); margin:-6px 0 22px; }
+/* ألوان تمييز الأسماء (موحّدة): نص + تظليل خفيف تحته */
+#zlAch{ --zl-a:#87571A; --zl-a-bg:#F6EAD2; --zl-i:#1B5C8C; --zl-i-bg:#DCEFFA; --zl-h:#4A7419; --zl-h-bg:#EAF4DA; --zl-r:#A13A30; --zl-r-bg:#F9E4E0; }
+.zl-tk{ color:var(--c); font-weight:700; padding:0 .12em; background:linear-gradient(transparent 64%, var(--b) 64%); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.zl-tk-a{ --c:var(--zl-a); --b:var(--zl-a-bg); } .zl-tk-i{ --c:var(--zl-i); --b:var(--zl-i-bg); }
+.zl-tk-h{ --c:var(--zl-h); --b:var(--zl-h-bg); } .zl-tk-r{ --c:var(--zl-r); --b:var(--zl-r-bg); }
+.zl-legend .zl-tk{ padding:.1em .55em; border-radius:6px; background:var(--b); }
+/* الأرقام */
+.zl-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+.zl-stat{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:18px 12px; text-align:center; box-shadow:var(--shadow); }
+.zl-stat-ic{ width:44px; height:44px; margin:0 auto 8px; border-radius:12px; display:grid; place-items:center; background:var(--sky-tint); color:var(--blue-deep); }
+.zl-stat-ic svg{ width:24px; height:24px; }
+.zl-stat b{ display:block; font-size:clamp(26px,3vw,34px); font-weight:800; color:var(--navy); line-height:1.2; }
+.zl-stat span{ font-size:14px; font-weight:700; color:var(--ink-soft); }
+.zl-legend{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 12px; padding:12px 16px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line); font-size:14px; max-width:820px; margin:0 auto; }
+.zl-legend-title{ font-weight:800; color:var(--ink-soft); }
+.zl-title{ font-family:'Noto Naskh Arabic',serif; font-size:clamp(22px,2.8vw,28px); color:var(--navy); text-align:center; margin:44px 0 20px; font-weight:700; }
+/* البطاقة */
+.zl-card{ position:relative; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px -6px rgba(20,40,60,.18); transition:transform .4s ease, box-shadow .4s ease; }
+.zl-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+.zl-card.is-featured{ border-color:#BFD9EC; box-shadow:var(--shadow); }
+.zl-card.is-featured::before{ content:""; position:absolute; inset:0 0 auto 0; height:4px; z-index:1; background:linear-gradient(90deg, var(--blue), var(--lime), var(--blue)); }
+.zl-media{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:3px; background:var(--paper-deep); }
+.zl-media button{ border:0; padding:0; aspect-ratio:4/4.2; overflow:hidden; cursor:zoom-in; background:var(--paper); }
+.zl-media img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+.zl-body{ flex:1; display:flex; flex-direction:column; padding:20px 22px 22px; }
+.zl-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.zl-badge{ display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:14.5px; color:var(--navy); }
+.zl-badge-ic{ width:42px; height:42px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; }
+.zl-badge-ic svg{ width:23px; height:23px; }
+.zl-tone-gold .zl-badge-ic{ background:linear-gradient(140deg,#F6E8BF,#E3C77E); color:#7A5A1C; }
+.zl-tone-silver .zl-badge-ic{ background:linear-gradient(140deg,#F1F3F5,#D2D8DE); color:#56606A; }
+.zl-tone-bronze .zl-badge-ic{ background:linear-gradient(140deg,#F4DFCB,#DDB48E); color:#7C4A22; }
+.zl-tone-blue .zl-badge-ic{ background:linear-gradient(140deg,var(--sky-tint),var(--sky)); color:var(--navy); }
+.zl-tone-sky .zl-badge-ic{ background:var(--sky-soft); color:var(--blue); border:1px solid var(--line); }
+.zl-date{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+.zl-date svg{ width:15px; height:15px; color:var(--blue); }
+.zl-card h4{ font-family:'Noto Naskh Arabic',serif; font-size:21px; color:var(--navy); line-height:1.6; font-weight:700; }
+.zl-issuer{ margin-top:6px; font-size:14.5px; line-height:1.9; }
+.zl-card p{ margin:10px 0 16px; font-size:15.5px; color:var(--ink-soft); line-height:2; }
+.zl-cat{ margin-top:auto; align-self:flex-start; padding:4px 12px; border-radius:20px; background:var(--lime-tint); color:var(--lime-deep); font-size:13px; font-weight:800; }
+/* أبرز الإنجازات: بطاقة كبرى ثم عمودان */
+.zl-feat{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.zl-feat > .zl-card.is-hero{ grid-column:1 / -1; }
+.zl-feat > .zl-card:not(.is-hero):last-child:nth-child(even){ grid-column:1 / -1; }
+.zl-card.is-hero .zl-body{ padding:28px 32px; }
+.zl-card.is-hero h4{ font-size:clamp(23px,2.6vw,29px); }
+.zl-card.is-hero .zl-badge-ic{ width:50px; height:50px; border-radius:14px; }
+/* طريقة العرض والتصفية */
+.zl-viewbar{ display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.zl-viewbar-label{ font-size:14px; font-weight:800; color:var(--ink-soft); }
+.zl-seg{ display:inline-flex; padding:4px; gap:4px; border-radius:999px; background:var(--sky-soft); border:1px solid var(--line); }
+.zl-seg button{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:6px 18px; border:0; border-radius:999px; background:transparent; color:var(--ink-soft); font-weight:800; font-size:14.5px; transition:background .25s, color .25s; }
+.zl-seg button svg{ width:17px; height:17px; }
+.zl-seg button[aria-selected="true"]{ background:var(--white); color:var(--navy); box-shadow:0 2px 8px -4px rgba(20,40,60,.3); }
+.zl-filters{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:30px; }
+.zl-chip{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background:var(--white); color:var(--ink-soft); font-size:14.5px; font-weight:700; transition:background .25s, color .25s, border-color .25s; }
+.zl-chip:hover{ border-color:var(--blue); color:var(--navy); }
+.zl-chip[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.zl-count{ min-width:22px; height:22px; padding:0 6px; border-radius:999px; display:inline-grid; place-items:center; font-size:12px; font-weight:800; background:var(--sky-tint); color:var(--blue-deep); }
+.zl-chip[aria-pressed="true"] .zl-count{ background:rgba(255,255,255,.18); color:#CFE8A8; }
+/* المسار (الخط الزمني) */
+.zl-timeline{ position:relative; max-width:1040px; margin:0 auto; }
+.zl-timeline::before{ content:""; position:absolute; top:0; bottom:0; right:50%; width:2px; margin-right:-1px; background:linear-gradient(to bottom, transparent, var(--sky) 6%, var(--sky) 94%, transparent); }
+.zl-year{ position:relative; display:flex; justify-content:center; margin:10px 0 30px; }
+.zl-year span{ position:relative; z-index:1; padding:7px 22px; border-radius:999px; background:var(--navy); color:#fff; font-weight:800; font-size:17px; box-shadow:0 0 0 7px var(--paper); }
+.zl-year span.undated{ background:var(--ink-soft); }
+.zl-item{ position:relative; width:50%; padding-inline-end:40px; margin-bottom:32px; }
+.zl-item.alt{ margin-inline-start:50%; padding-inline-end:0; padding-inline-start:40px; }
+.zl-item::before{ content:""; position:absolute; top:32px; left:-8px; width:16px; height:16px; border-radius:4px; transform:rotate(45deg); background:var(--lime); box-shadow:0 0 0 5px var(--paper); }
+.zl-item.alt::before{ left:auto; right:-8px; }
+/* البطاقات */
+.zl-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:18px; }
+.zl-grid > .zl-card, .zl-feat > .zl-card{ height:100%; }
+@media (max-width:860px){
+  .zl-feat{ grid-template-columns:1fr; }
+  .zl-stats{ grid-template-columns:repeat(2,1fr); }
+  .zl-timeline::before{ right:16px; }
+  .zl-year{ justify-content:flex-start; }
+  .zl-item, .zl-item.alt{ width:100%; margin-inline-start:0; padding-inline-start:0; padding-inline-end:0; padding-right:44px; }
+  .zl-item::before, .zl-item.alt::before{ right:9px; left:auto; }
+}
+@media (max-width:600px){
+  .zl-filters{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; }
+  .zl-filters::-webkit-scrollbar{ display:none; }
+  .zl-chip{ flex-shrink:0; }
+  .zl-legend{ justify-content:flex-start; font-size:13.5px; }
+  .zl-card.is-hero .zl-body{ padding:22px; }
+}
 </style>
 </head>
 <body>
@@ -747,6 +839,8 @@ footer{
     </div>
     <div id="achList"></div>
     <p class="zoom-hint">اضغط على الصورة لعرضها بحجم أكبر</p>
+    <!-- سجل إنجازات المجمع: يبنيه zaaqi/ach-list.js من ../data/achievements.js (نفس بيانات صفحة الإنجازات في الموقع الرئيسي) -->
+    <div id="zlAch"></div>
   </div>
 </section>
 
@@ -1162,5 +1256,7 @@ function showLoadError(){
   });
 })();
 </script>
+<script src="../data/achievements.js"></script>
+<script src="ach-list.js"></script>
 </body>
 </html>
