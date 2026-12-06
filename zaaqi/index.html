@@ -500,6 +500,36 @@ footer{
   .big-stat .num{ font-size:34px; }
   .about-facts b{ font-size:20px; }
 }
+
+/* ===== إعلان «إنجاز جديد» مؤقت (يختفي تلقائيًا في 2027-01-02) — مضاف في نسخة الحوامي فقط ===== */
+.zq-announce{ position:relative; z-index:2; padding:14px 0 0; animation:zqIn .7s ease both; }
+.zq-announce.is-closing{ animation:zqOut .4s ease forwards; }
+@keyframes zqIn{ from{ opacity:0; transform:translateY(-10px); } }
+@keyframes zqOut{ to{ opacity:0; transform:translateY(-10px); } }
+.zq-announce .zq-card{ position:relative; display:flex; align-items:center; gap:18px; padding:14px 18px; border-radius:var(--radius);
+  background:linear-gradient(110deg, var(--white), var(--sky-soft) 55%, var(--lime-tint)); border:1px solid var(--line); box-shadow:var(--shadow); }
+.zq-announce .zq-img{ flex-shrink:0; width:92px; aspect-ratio:9/16; border:0; padding:0; border-radius:12px; overflow:hidden; cursor:zoom-in;
+  background:var(--paper-deep); box-shadow:0 12px 26px -14px rgba(20,40,60,.6); transition:transform .4s ease; }
+.zq-announce .zq-img:hover{ transform:rotate(-2deg) scale(1.04); }
+.zq-announce .zq-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+.zq-announce .zq-body{ flex:1; min-width:0; padding-inline-end:34px; }
+.zq-announce .zq-tag{ display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:999px; background:var(--navy); color:#fff; font-size:13px; font-weight:800; }
+.zq-announce .zq-dot{ position:relative; width:8px; height:8px; border-radius:50%; background:var(--lime); }
+.zq-announce .zq-dot::after{ content:""; position:absolute; inset:0; border-radius:50%; background:var(--lime); animation:zqPulse 1.8s ease-out infinite; }
+@keyframes zqPulse{ to{ transform:scale(3); opacity:0; } }
+.zq-announce h2{ margin:8px 0 4px; font-size:clamp(17px,2.2vw,22px); color:var(--navy); line-height:1.5; }
+.zq-announce h2 span{ color:var(--lime-deep); }
+.zq-announce p{ margin:0; font-size:15px; color:var(--ink-soft); line-height:1.8; }
+.zq-announce .zq-hint{ font-size:12.5px; color:var(--blue-deep); font-weight:700; margin-top:4px; }
+.zq-announce .zq-close{ position:absolute; top:10px; left:10px; width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(255,255,255,.8); color:var(--navy); font-size:20px; line-height:1; cursor:pointer; }
+.zq-announce .zq-close:hover{ background:#fff; }
+@media (max-width:600px){
+  .zq-announce .zq-card{ align-items:flex-start; gap:14px; padding:12px 14px; }
+  .zq-announce .zq-img{ width:78px; }
+  .zq-announce p{ font-size:14px; }
+}
+@media (prefers-reduced-motion: reduce){ .zq-announce, .zq-announce .zq-dot::after{ animation:none; } }
 </style>
 </head>
 <body>
@@ -547,6 +577,25 @@ footer{
 </nav>
 
 <div class="archive-bar" id="archiveBar" hidden><div class="wrap"><span id="archiveText"></span><a id="archiveLink" href="./">عرض التقرير الحالي</a></div></div>
+
+<!-- ===== إعلان «إنجاز جديد» مؤقت — يظهر حتى data-until ثم يختفي تلقائيًا (السكربت في آخر الصفحة).
+     الصورة تُكبَّر بعارض الصفحة نفسه (data-lightbox)، ولا يحتوي الإعلان أي رابط خارج هذه الصفحة. ===== -->
+<div class="zq-announce" id="zqAnnounce" data-until="2027-01-02T00:00:00+03:00" data-dismiss-key="zaaqi-announce-maknon-thanks-1447" hidden>
+  <div class="wrap">
+    <div class="zq-card">
+      <button class="zq-img" type="button" data-lightbox="images/announce/maknon-thanks-medal-1447.webp" data-caption="وسام الشكر من جمعية مكنون — مجمع تعليمي لعام 1447هـ" aria-label="تكبير صورة الوسام">
+        <img src="images/announce/maknon-thanks-medal-1447-thumb.webp" alt="وسام الشكر من جمعية مكنون لعام 1447هـ" width="420" height="747">
+      </button>
+      <div class="zq-body">
+        <span class="zq-tag"><span class="zq-dot"></span>إنجاز جديد</span>
+        <h2>بحمد الله، حصل المجمع على <span>وسام الشكر</span> من جمعية مكنون</h2>
+        <p>لتميزه في مسابقة <b>وسام مكنون</b> لعام 1447هـ، في فئة المجمعات التعليمية.</p>
+        <div class="zq-hint">اضغط على الصورة لتكبيرها</div>
+      </div>
+      <button class="zq-close" type="button" id="zqAnnounceClose" aria-label="إغلاق الإعلان">×</button>
+    </div>
+  </div>
+</div>
 
 <main>
 <!-- ================= الرئيسية ================= -->
@@ -1095,6 +1144,21 @@ function showLoadError(){
   loadMonth(wanted, function(){
     if(wanted !== current) loadMonth(current, showLoadError);
     else showLoadError();
+  });
+})();
+</script>
+<script>
+/* إعلان «إنجاز جديد» المؤقت: يُحذف بعد data-until، أو إن أغلقه الزائر سابقًا (يُحفظ في متصفحه). */
+(function(){
+  var box = document.getElementById('zqAnnounce'); if(!box) return;
+  var until = Date.parse(box.getAttribute('data-until')), key = box.getAttribute('data-dismiss-key'), dismissed = false;
+  try { dismissed = !!localStorage.getItem(key); } catch(e) {}
+  if(isNaN(until) || Date.now() >= until || dismissed){ box.parentNode.removeChild(box); return; }
+  box.hidden = false;
+  document.getElementById('zqAnnounceClose').addEventListener('click', function(){
+    try { localStorage.setItem(key, '1'); } catch(e) {}
+    box.classList.add('is-closing');
+    setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 400);
   });
 })();
 </script>
