@@ -1141,7 +1141,8 @@ function renderMonth(){
 /* ============ المنجزات ============ */
 function renderAchievements(){
   var list = M.achievements || [];
-  document.getElementById('navAchievements').parentNode.hidden = !list.length;
+  // نسخة الحوامي: التبويب يبقى ظاهرًا لوجود «سجل إنجازات المجمع» (#zlAch) حتى لو خلا الشهر من منجزات.
+  document.getElementById('navAchievements').parentNode.hidden = !list.length && !document.getElementById('zlAch');
   document.getElementById('achList').innerHTML = list.map(function(a){
     var imgs = (a.images || []).map(function(im){
       return '<button data-lightbox="'+monthImg(im.src)+'" data-caption="'+escAttr(im.caption || '')+'"><img src="'+monthImg(im.src)+'" alt="'+escAttr(im.caption || a.title)+'"'+(im.w ? ' width="'+im.w+'" height="'+im.h+'"' : '')+' loading="lazy"></button>';
