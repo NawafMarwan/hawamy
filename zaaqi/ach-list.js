@@ -11,6 +11,11 @@
    يبني داخل #zlAch: الأرقام ← دليل الألوان ← أبرز الإنجازات ← طريقة العرض
    (المسار/البطاقات) ← التصفية حسب سبب الجائزة ← السجل.
    يعتمد على عارض الصور في الصفحة (data-lightbox) ودالة reveal() إن وُجدت.
+
+   يتيح للصفحة: window.ZAAQI_showAchievement(id) — يفتح تبويب «منجزاتنا»
+   وينزل إلى بطاقة الإنجاز ويبرزها لحظة (يستعمله إعلان «إنجاز جديد»).
+   ملاحظة: إظهار التبويب وتلميح الصور يقررهما renderAchievements() في الصفحة،
+   لأن تقرير الشهر يُحمَّل بعد هذا الملف.
    ===================================================================== */
 (function () {
   "use strict";
@@ -18,20 +23,16 @@
   var root = document.getElementById("zlAch");
   if (!DATA || !root) return;
 
-  // إظهار تبويب «منجزاتنا» دائمًا (كان يُخفى إن خلا تقرير الشهر من منجزات).
-  var nav = document.getElementById("navAchievements");
-  if (nav) nav.parentNode.hidden = false;
-
-  // إن خلا تقرير الشهر من منجزات، نخفي تلميح «اضغط على الصورة» الذي يخصها.
-  var monthList = document.getElementById("achList");
-  var hint = monthList && monthList.nextElementSibling;
-  if (monthList && !monthList.children.length && hint && hint.classList.contains("zoom-hint")) hint.hidden = true;
-
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text; // نص آمن، لا يُنفَّذ كشيفرة
     return e;
+  }
+  // حركة الظهور: دالة reveal() من الصفحة، أو إظهار مباشر إن لم توجد.
+  function revealIn(container) {
+    if (typeof window.reveal === "function") window.reveal(container);
+    else Array.prototype.forEach.call(container.querySelectorAll(".reveal"), function (e) { e.classList.add("in-view"); });
   }
   function svg(path) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
@@ -87,6 +88,7 @@
   function card(it, featured) {
     var b = badge(it);
     var art = el("article", "zl-card reveal" + (featured ? " is-featured" : ""));
+    art.setAttribute("data-ach-id", it.id); // للوصول إلى البطاقة من الإعلان
     if (it.images && it.images.length) {
       art.classList.add("has-media");
       var media = el("div", "zl-media");
@@ -238,13 +240,27 @@
       });
       list.appendChild(tl);
     }
-    if (typeof window.reveal === "function") window.reveal(list);
-    else Array.prototype.forEach.call(list.querySelectorAll(".reveal"), function (e) { e.classList.add("in-view"); });
+    revealIn(list);
   }
+
+  /* فتح «منجزاتنا» والنزول إلى بطاقة إنجاز وإبرازها.
+     نبحث أولًا في «أبرز الإنجازات» (ظاهرة دائمًا)، ثم في السجل؛ وإن أخفته التصفية نعيدها إلى «الكل». */
+  window.ZAAQI_showAchievement = function (id) {
+    if (typeof window.activateTab === "function") window.activateTab("achievements", { noScroll: true });
+    var sel = '[data-ach-id="' + String(id).replace(/["\\]/g, "") + '"]';
+    var target = root.querySelector(sel);
+    if (!target && current !== "all") { current = "all"; buildFilters(); render(); target = root.querySelector(sel); }
+    if (!target) return;
+    target.classList.add("in-view");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.classList.remove("zl-flash");
+    void target.offsetWidth; // إعادة تشغيل حركة الإبراز إن تكرر الضغط
+    target.classList.add("zl-flash");
+    setTimeout(function () { target.classList.remove("zl-flash"); }, 2500);
+  };
 
   syncView();
   buildFilters();
   render();
-  if (typeof window.reveal === "function") window.reveal(root);
-  else Array.prototype.forEach.call(root.querySelectorAll(".reveal"), function (e) { e.classList.add("in-view"); });
+  revealIn(root);
 })();

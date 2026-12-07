@@ -36,7 +36,7 @@ window.HAWAMY_ACHIEVEMENTS = {
   items: [
     {
       id: "maknon-thanks-medal-1447",
-      category: "excellence", kind: "medal", year: 1447, date: "1447هـ",
+      category: "excellence", kind: "medal", year: 1447, date: "1447هـ", featured: 2,
       title: "{a:وسام الشكر} — فئة المجمعات التعليمية",
       issuer: "{i:جمعية مكنون لتحفيظ القرآن الكريم}",
       description: "بحمد الله وتوفيقه حصل {h:المجمع} على {a:وسام الشكر} من {i:جمعية مكنون} لتميزه في {a:مسابقة وسام مكنون} لعام 1447هـ.",
@@ -56,7 +56,7 @@ window.HAWAMY_ACHIEVEMENTS = {
     },
     {
       id: "maknon-medal-1445",
-      category: "excellence", kind: "medal", year: 1445, date: "1445هـ", featured: 2,
+      category: "excellence", kind: "medal", year: 1445, date: "1445هـ", featured: 3,
       title: "{a:وسام مكنون} للتميز",
       issuer: "{i:جمعية مكنون لتحفيظ القرآن الكريم}",
       description: "نال {h:مجمع الحوامي} {a:وسام مكنون}، {a:وسام التميز} في فئة المجمعات التعليمية لعام 1445هـ."
@@ -140,14 +140,14 @@ window.HAWAMY_ACHIEVEMENTS = {
     },
     {
       id: "pioneer-excellence-1433",
-      category: "excellence", kind: "excellence", year: 1433, date: "العام الدراسي 1432–1433هـ", featured: 5,
+      category: "excellence", kind: "excellence", year: 1433, date: "العام الدراسي 1432–1433هـ", featured: 6,
       title: "{a:درع التميز} — مشروع الحلقات الرائدة",
       issuer: "{i:إدارة مشروع الحلقات الرائدة — إدارة الشؤون التعليمية بالجمعية الخيرية لتحفيظ القرآن الكريم بمنطقة الرياض}",
       description: "هنّأت {i:إدارة مشروع الحلقات الرائدة} {h:إدارة جامع حلقات الحوامي بحي منفوحة} بحصولها على {a:درع التميز} للعام الدراسي 1432–1433هـ."
     },
     {
       id: "center-excellence-1433",
-      category: "excellence", kind: "excellence", year: 1433, date: "1433هـ", featured: 7,
+      category: "excellence", kind: "excellence", year: 1433, date: "1433هـ", featured: 8,
       title: "{a:درع التميز} على مستوى المركز",
       issuer: "{i:مركز الوسط الجنوبي بالجمعية الخيرية لتحفيظ القرآن الكريم بمنطقة الرياض}",
       description: "قدّم {i:مركز الوسط الجنوبي} {a:درع التميز} لـ{h:مجمع الحوامي} لتميزه على مستوى المركز لعام 1433هـ."
@@ -175,7 +175,7 @@ window.HAWAMY_ACHIEVEMENTS = {
     },
     {
       id: "maknon-khatimeen-third",
-      category: "tests", kind: "rank", rank: 3, year: 0, date: "غير مؤرخ", featured: 8,
+      category: "tests", kind: "rank", rank: 3, year: 0, date: "غير مؤرخ", featured: 9,
       title: "{r:المركز الثالث} في تقديم الخاتمين على مستوى مدينة الرياض",
       issuer: "{i:جمعية مكنون لتحفيظ القرآن الكريم}",
       description: "حصل {h:جامع الحوامي} التابع لمركز الوسط على {r:المركز الثالث} في تقديم الخاتمين على مستوى مدينة الرياض."
@@ -196,14 +196,14 @@ window.HAWAMY_ACHIEVEMENTS = {
     },
     {
       id: "best-khatimeen-medal-1437",
-      category: "tests", kind: "medal", year: 1437, date: "1437هـ", featured: 3,
+      category: "tests", kind: "medal", year: 1437, date: "1437هـ", featured: 4,
       title: "{a:وسام التميز} — أفضل مجمع قدّم طلابًا خاتمين",
       issuer: "{i:الجمعية الخيرية لتحفيظ القرآن الكريم بمنطقة الرياض}",
       description: "شكرت {i:الجمعية الخيرية لتحفيظ القرآن الكريم بمنطقة الرياض} {h:مجمع خيركم النموذجي} على إنجازه المتميز بوصفه {a:أفضل مجمع قدّم طلابًا خاتمين} لعام 1437هـ."
     },
     {
       id: "pioneer-management-first-1437",
-      category: "excellence", kind: "rank", rank: 1, year: 1437, date: "1437هـ", featured: 4,
+      category: "excellence", kind: "rank", rank: 1, year: 1437, date: "1437هـ", featured: 5,
       title: "{r:المركز الأول} في معايير تقييم إدارة الحلقات",
       issuer: "{i:إدارة مشروع الحلقات الرائدة}",
       description: "هنّأت {i:إدارة مشروع الحلقات الرائدة} {h:إدارة جامع حلقات الحوامي بحي منفوحة} بحصولها على {a:درع التميز} و{r:المركز الأول} في {a:معايير تقييم إدارة حلقات المشروع} لعام 1437هـ."
@@ -217,7 +217,7 @@ window.HAWAMY_ACHIEVEMENTS = {
     },
     {
       id: "center-excellence-1434",
-      category: "excellence", kind: "excellence", year: 1434, date: "1434هـ", featured: 6,
+      category: "excellence", kind: "excellence", year: 1434, date: "1434هـ", featured: 7,
       title: "{a:درع التميز} على مستوى المركز العام",
       issuer: "{i:مركز الوسط الجنوبي بالجمعية الخيرية لتحفيظ القرآن الكريم بالرياض}",
       description: "قدّم {i:مركز الوسط الجنوبي} {a:درع التميز} لـ{h:مجمع الحوامي} لتميزه على مستوى المركز العام لعام 1434هـ."
