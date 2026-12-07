@@ -528,7 +528,9 @@ footer{
 .zq-announce h2{ margin:8px 0 4px; font-size:clamp(17px,2.2vw,22px); color:var(--navy); line-height:1.5; }
 .zq-announce h2 span{ color:var(--lime-deep); }
 .zq-announce p{ margin:0; font-size:15px; color:var(--ink-soft); line-height:1.8; }
-.zq-announce .zq-hint{ font-size:12.5px; color:var(--blue-deep); font-weight:700; margin-top:4px; }
+.zq-announce .zq-card{ cursor:pointer; }
+.zq-announce .zq-go{ margin-top:6px; padding:6px 14px; border:0; border-radius:999px; background:var(--navy); color:#fff; font-size:13.5px; font-weight:800; transition:background .25s; }
+.zq-announce .zq-card:hover .zq-go{ background:var(--blue-deep); }
 .zq-announce .zq-close{ position:absolute; top:10px; left:10px; width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
   background:rgba(255,255,255,.8); color:var(--navy); font-size:20px; line-height:1; cursor:pointer; }
 .zq-announce .zq-close:hover{ background:#fff; }
@@ -562,6 +564,9 @@ footer{
 .zl-card{ position:relative; display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 10px -6px rgba(20,40,60,.18); transition:transform .4s ease, box-shadow .4s ease; }
 .zl-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
 .zl-card.is-featured{ border-color:#BFD9EC; box-shadow:var(--shadow); }
+/* إبراز البطاقة عند الوصول إليها من الإعلان (ZAAQI_showAchievement) */
+.zl-card.zl-flash{ animation:zlFlash 2.4s ease; }
+@keyframes zlFlash{ 0%,100%{ box-shadow:var(--shadow); } 20%,60%{ box-shadow:0 0 0 4px var(--lime), var(--shadow); } }
 .zl-card.is-featured::before{ content:""; position:absolute; inset:0 0 auto 0; height:4px; z-index:1; background:linear-gradient(90deg, var(--blue), var(--lime), var(--blue)); }
 .zl-media{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:3px; background:var(--paper-deep); }
 .zl-media button{ border:0; padding:0; aspect-ratio:4/4.2; overflow:hidden; cursor:zoom-in; background:var(--paper); }
@@ -679,8 +684,9 @@ footer{
 <div class="archive-bar" id="archiveBar" hidden><div class="wrap"><span id="archiveText"></span><a id="archiveLink" href="./">عرض التقرير الحالي</a></div></div>
 
 <!-- ===== إعلان «إنجاز جديد» مؤقت — يظهر حتى data-until ثم يختفي تلقائيًا (السكربت في آخر الصفحة).
-     الصورة تُكبَّر بعارض الصفحة نفسه (data-lightbox)، ولا يحتوي الإعلان أي رابط خارج هذه الصفحة. ===== -->
-<div class="zq-announce" id="zqAnnounce" data-until="2027-01-02T00:00:00+03:00" data-dismiss-key="zaaqi-announce-maknon-thanks-1447" hidden>
+     الضغط على الإعلان ينقل إلى بطاقة الإنجاز (data-ach-id) في تبويب «منجزاتنا» بهذه الصفحة،
+     والضغط على الصورة يكبّرها. لا يحتوي الإعلان أي رابط يخرج من هذه الصفحة. ===== -->
+<div class="zq-announce" id="zqAnnounce" data-until="2027-01-02T00:00:00+03:00" data-dismiss-key="zaaqi-announce-maknon-thanks-1447" data-ach-id="maknon-thanks-medal-1447" hidden>
   <div class="wrap">
     <div class="zq-card">
       <button class="zq-img" type="button" data-lightbox="images/announce/maknon-thanks-medal-1447.webp" data-caption="وسام الشكر من جمعية مكنون — مجمع تعليمي لعام 1447هـ" aria-label="تكبير صورة الوسام">
@@ -690,7 +696,7 @@ footer{
         <span class="zq-tag"><span class="zq-dot"></span>إنجاز جديد</span>
         <h2>بحمد الله، حصل المجمع على <span>وسام الشكر</span> من جمعية مكنون</h2>
         <p>لتميزه في مسابقة <b>وسام مكنون</b> لعام 1447هـ، في فئة المجمعات التعليمية.</p>
-        <div class="zq-hint">اضغط على الصورة لتكبيرها</div>
+        <button class="zq-go" type="button">شاهده في «منجزاتنا» ←</button>
       </div>
       <button class="zq-close" type="button" id="zqAnnounceClose" aria-label="إغلاق الإعلان">×</button>
     </div>
@@ -1149,8 +1155,10 @@ function renderMonth(){
 /* ============ المنجزات ============ */
 function renderAchievements(){
   var list = M.achievements || [];
-  // نسخة الحوامي: التبويب يبقى ظاهرًا لوجود «سجل إنجازات المجمع» (#zlAch) حتى لو خلا الشهر من منجزات.
+  // نسخة الحوامي: التبويب يبقى ظاهرًا لوجود «سجل إنجازات المجمع» (#zlAch) حتى لو خلا الشهر من منجزات،
+  // وتلميح «اضغط على الصورة» يخص منجزات الشهر فيُخفى إن لم توجد.
   document.getElementById('navAchievements').parentNode.hidden = !list.length && !document.getElementById('zlAch');
+  document.querySelector('#achievements .zoom-hint').hidden = !list.length;
   document.getElementById('achList').innerHTML = list.map(function(a){
     var imgs = (a.images || []).map(function(im){
       return '<button data-lightbox="'+monthImg(im.src)+'" data-caption="'+escAttr(im.caption || '')+'"><img src="'+monthImg(im.src)+'" alt="'+escAttr(im.caption || a.title)+'"'+(im.w ? ' width="'+im.w+'" height="'+im.h+'"' : '')+' loading="lazy"></button>';
@@ -1258,6 +1266,11 @@ function showLoadError(){
   try { dismissed = !!localStorage.getItem(key); } catch(e) {}
   if(isNaN(until) || Date.now() >= until || dismissed){ box.parentNode.removeChild(box); return; }
   box.hidden = false;
+  // الضغط على الإعلان (عدا الصورة وزر الإغلاق) ← بطاقة الإنجاز في «منجزاتنا» (الدالة من ach-list.js)
+  box.querySelector('.zq-card').addEventListener('click', function(e){
+    if (e.target.closest('.zq-img, .zq-close')) return;
+    if (typeof window.ZAAQI_showAchievement === 'function') window.ZAAQI_showAchievement(box.getAttribute('data-ach-id'));
+  });
   document.getElementById('zqAnnounceClose').addEventListener('click', function(){
     try { localStorage.setItem(key, '1'); } catch(e) {}
     box.classList.add('is-closing');
