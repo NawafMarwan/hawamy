@@ -22,6 +22,11 @@
   var nav = document.getElementById("navAchievements");
   if (nav) nav.parentNode.hidden = false;
 
+  // إن خلا تقرير الشهر من منجزات، نخفي تلميح «اضغط على الصورة» الذي يخصها.
+  var monthList = document.getElementById("achList");
+  var hint = monthList && monthList.nextElementSibling;
+  if (monthList && !monthList.children.length && hint && hint.classList.contains("zoom-hint")) hint.hidden = true;
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
