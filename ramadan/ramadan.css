@@ -118,7 +118,29 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .rm-cta svg { width: 18px; height: 18px; }
 /* الزخرفة: نجمة ثمانية تدور ببطء شديد، وهلال بإضاءة خافتة */
 .rm-hero__art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.rm-star { position: absolute; width: min(760px, 120vw); inset-inline-start: 50%; top: 50%; translate: 50% -50%; color: rgba(216, 194, 154, .14); animation: rm-spin 160s linear infinite; }
+/* محراب يؤطّر الشعار والعنوان: خطان نحاسيان رفيعان، يتلاشيان نحو الأسفل بقناع تدرّج */
+.rm-arch { position: absolute; width: min(620px, 92vw); height: 92%; inset-inline-start: 50%; top: 4%; translate: 50% 0; color: rgba(216, 194, 154, .28);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 96%); mask-image: linear-gradient(#000 55%, transparent 96%); }
+/* نور خافت خلف الشعار يتنفس ببطء */
+.rm-glow { position: absolute; width: min(520px, 90vw); aspect-ratio: 1; inset-inline-start: 50%; top: 2%; translate: 50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(216, 194, 154, .2), rgba(216, 194, 154, .06) 55%, transparent); animation: rm-breathe 8s ease-in-out infinite; }
+.rm-stars { position: absolute; inset: 0; }
+/* نجوم صغيرة تتلألأ بتأخيرات متفاوتة؛ كل نجمة موضعها وحجمها هنا (14 عنصر <i> في index.html) */
+.rm-stars i { position: absolute; border-radius: 50%; background: #efe3c4; box-shadow: 0 0 6px rgba(239, 227, 196, .6); opacity: .2; animation: rm-twinkle 6s ease-in-out infinite; }
+.rm-stars i:nth-child(1) { left: 7.4%; top: 52.0%; width: 3px; height: 3px; animation-duration: 6.1s; animation-delay: -5.1s; }
+.rm-stars i:nth-child(2) { right: 4.3%; top: 70.3%; width: 3px; height: 3px; animation-duration: 6.7s; animation-delay: -4.8s; }
+.rm-stars i:nth-child(3) { left: 3.1%; top: 32.8%; width: 2px; height: 2px; animation-duration: 6.4s; animation-delay: -5.3s; }
+.rm-stars i:nth-child(4) { right: 9.6%; top: 54.7%; width: 3px; height: 3px; animation-duration: 7.9s; animation-delay: -3.9s; }
+.rm-stars i:nth-child(5) { left: 9.4%; top: 21.8%; width: 2px; height: 2px; animation-duration: 7.4s; animation-delay: -0.4s; }
+.rm-stars i:nth-child(6) { right: 2.4%; top: 76.0%; width: 4px; height: 4px; animation-duration: 4.6s; animation-delay: -2.8s; }
+.rm-stars i:nth-child(7) { left: 7.3%; top: 73.2%; width: 4px; height: 4px; animation-duration: 5.3s; animation-delay: -1.8s; }
+.rm-stars i:nth-child(8) { right: 2.1%; top: 16.4%; width: 3px; height: 3px; animation-duration: 5.9s; animation-delay: -3.3s; }
+.rm-stars i:nth-child(9) { left: 13.2%; top: 16.2%; width: 3px; height: 3px; animation-duration: 5.6s; animation-delay: -1.4s; }
+.rm-stars i:nth-child(10) { right: 5.5%; top: 15.3%; width: 2px; height: 2px; animation-duration: 5.9s; animation-delay: -5.1s; }
+.rm-stars i:nth-child(11) { left: 6.6%; top: 81.9%; width: 2px; height: 2px; animation-duration: 5.2s; animation-delay: -5.6s; }
+.rm-stars i:nth-child(12) { right: 2.6%; top: 38.2%; width: 3px; height: 3px; animation-duration: 6.0s; animation-delay: -3.4s; }
+.rm-stars i:nth-child(13) { left: 4.4%; top: 60.6%; width: 3px; height: 3px; animation-duration: 4.8s; animation-delay: -2.0s; }
+.rm-stars i:nth-child(14) { right: 13.6%; top: 66.9%; width: 2px; height: 2px; animation-duration: 5.0s; animation-delay: -4.2s; }
 .rm-moon { position: absolute; width: 120px; height: 120px; inset-inline-end: 9%; top: 18%; border-radius: 50%; box-shadow: -18px 10px 0 0 rgba(216, 194, 154, .55); filter: blur(.3px); opacity: .7; animation: rm-glow 9s ease-in-out infinite; }
 @media (max-width: 720px) { .rm-moon { width: 70px; height: 70px; box-shadow: -11px 6px 0 0 rgba(216, 194, 154, .5); top: 14%; } }
 
@@ -295,7 +317,8 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
    فلو تعطّل السكربت يبقى كل المحتوى ظاهرًا. ── */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-@keyframes rm-spin { to { rotate: 360deg; } }
+@keyframes rm-breathe { 50% { opacity: .55; scale: .94; } }
+@keyframes rm-twinkle { 50% { opacity: .85; } }
 @keyframes rm-glow { 50% { opacity: .95; } }
 @keyframes rm-fade { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {

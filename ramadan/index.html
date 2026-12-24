@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <!-- ‎?v=‎ رقم إصدار ملفات هذه الصفحة: ارفعه بعد أي تعديل على CSS أو JS أو data.js. -->
 <link rel="preload" href="/assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ramadan/ramadan.css?v=4">
+<link rel="stylesheet" href="/ramadan/ramadan.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -70,7 +70,12 @@
        .rm-hero__art: زخرفة نجمة ثمانية وهلال، حركتها بطيئة جدًا (تتوقف مع تقليل الحركة). -->
   <section class="rm-hero">
     <div class="rm-hero__art" aria-hidden="true">
-      <svg class="rm-star" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width=".6"><rect x="40" y="40" width="120" height="120"/><rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="84"/><rect x="62" y="62" width="76" height="76" transform="rotate(22.5 100 100)"/><rect x="62" y="62" width="76" height="76" transform="rotate(67.5 100 100)"/></g></svg>
+      <!-- محراب: قوس مدبّب بخطين رفيعين يؤطّر الشعار والعنوان، ثابت ويتلاشى نحو الأسفل -->
+      <svg class="rm-arch" viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet"><g fill="none" stroke="currentColor"><path d="M14 560V250C14 130 110 54 200 14C290 54 386 130 386 250V560" stroke-width="1.2"/><path d="M34 560V256C34 146 120 78 200 40C280 78 366 146 366 256V560" stroke-width=".6"/></g></svg>
+      <!-- نور هادئ خلف الشعار يتنفس ببطء -->
+      <span class="rm-glow"></span>
+      <!-- نجوم صغيرة متلألئة على الحافتين (بعيدًا عن النص)؛ مواضعها في ramadan.css -->
+      <span class="rm-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <span class="rm-moon"></span>
     </div>
     <div class="rm-wrap rm-hero__in">
@@ -186,7 +191,7 @@
   </div>
 </footer>
 
-<script src="/ramadan/data.js?v=4"></script>
-<script src="/ramadan/ramadan.js?v=4"></script>
+<script src="/ramadan/data.js?v=5"></script>
+<script src="/ramadan/ramadan.js?v=5"></script>
 </body>
 </html>
