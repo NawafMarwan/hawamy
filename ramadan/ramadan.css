@@ -116,7 +116,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 }
 .rm-cta:hover { transform: translateY(-2px); background: #e4d2ae; }
 .rm-cta svg { width: 18px; height: 18px; }
-/* الزخرفة: نجمة ثمانية تدور ببطء شديد، وهلال بإضاءة خافتة */
+/* الزخرفة: محراب ثابت، ونور يتنفس خلف الشعار، ونجوم تتلألأ، وهلال بإضاءة خافتة */
 .rm-hero__art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 /* محراب يؤطّر الشعار والعنوان: خطان نحاسيان رفيعان، يتلاشيان نحو الأسفل بقناع تدرّج */
 .rm-arch { position: absolute; width: min(620px, 92vw); height: 92%; inset-inline-start: 50%; top: 4%; translate: 50% 0; color: rgba(216, 194, 154, .28);
