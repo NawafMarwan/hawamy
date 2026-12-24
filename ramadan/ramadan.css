@@ -9,7 +9,7 @@
      1. الخط والمتغيرات      6. لوحة تفاصيل الدورة
      2. الأساسيات             7. المنهجية والمسيرة
      3. الشريط العلوي         8. الموازنة
-     4. الواجهة               9. الختام والفوتر
+     4. الواجهة               9. الفوتر
      5. الأقسام والأرقام     10. الحركة (وإيقافها مع تقليل الحركة)
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -204,8 +204,6 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .rm-honor svg { flex: none; width: 28px; height: 28px; color: var(--brass); margin-top: 2px; }
 .rm-honor b { display: block; color: #7d5f33; font-size: 14px; }
 .rm-honor span { font-weight: 700; color: var(--ink); }
-.rm-partner { margin: 0; font-size: 15px; color: var(--muted); }
-.rm-partner b { color: var(--ink); }
 @media (max-width: 560px) {
   .rm-panel__top { grid-template-columns: 1fr; }
   .rm-panel__badge { justify-self: start; display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; }
@@ -233,12 +231,10 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .rm-ladder__note b { display: block; color: var(--brass); font-weight: 800; font-size: .92em; margin-bottom: 2px; }
 .rm-ladder__note ul, .rm-ladder__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35em; }
 .rm-ladder__note li, .rm-ladder__list li li { position: relative; padding-inline-start: 1.6em; font-weight: 600; color: var(--ink); }
-/* علامة التحقق داخل دائرة (كالأيقونات في الأصل) */
+/* علامة التحقق: دائرة نحاسية (::before) وبداخلها علامة ✓ مرسومة بحدّين (::after) */
 .rm-ladder__note li::before, .rm-ladder__list li li::before {
   content: ""; position: absolute; inset-inline-start: 0; top: .28em; width: 1.05em; height: 1.05em; border-radius: 50%;
-  border: 1.5px solid var(--brass);
-  background: linear-gradient(var(--brass), var(--brass)) no-repeat;
-  -webkit-mask: none;
+  background: var(--brass);
 }
 .rm-ladder__note li::after, .rm-ladder__list li li::after {
   content: ""; position: absolute; inset-inline-start: .36em; top: .5em; width: .28em; height: .5em;
@@ -285,18 +281,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 /* ألوان أجزاء الموازنة (بالترتيب): من الحبر إلى النحاسي */
 .c0 { background: var(--ink); } .c1 { background: var(--sage); } .c2 { background: var(--brass); } .c3 { background: #c9b48c; } .c4 { background: #9fb3a8; }
 
-/* ── 9. الختام والفوتر ── */
-.rm-close { padding: clamp(64px, 9vw, 100px) 0; text-align: center; background: radial-gradient(700px 300px at 50% 0%, rgba(168, 132, 82, .16), transparent 70%), var(--paper); }
-.rm-close h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--ink); }
-.rm-close p { max-width: 620px; margin: 12px auto 0; color: var(--muted); font-size: 18px; }
-.rm-close__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-.rm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .25s, background-color .25s, color .25s; }
-.rm-btn:hover { transform: translateY(-2px); }
-.rm-btn--gold { background: var(--ink); color: #fff; }
-.rm-btn--gold:hover { background: var(--ink-2); }
-.rm-btn--line { border: 1px solid var(--ink); color: var(--ink); }
-.rm-btn--line:hover { background: var(--ink); color: #fff; }
-@media (max-width: 480px) { .rm-btn { width: 100%; } }
+/* ── 9. الفوتر ── */
 .rm-footer { background: var(--ink); color: rgba(243, 239, 228, .8); padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
 .rm-footer__in { display: flex; align-items: center; gap: 20px; }
 .rm-footer img { width: 84px; flex: none; }

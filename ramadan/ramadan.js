@@ -5,6 +5,7 @@
    (لا innerHTML لبيانات)، فلا يمكن حقن شيفرة عبر ملف البيانات.
 
    الأقسام:
+     0. الحماية من التضمين في إطار
      1. أدوات مساعدة (إنشاء العناصر، تنسيق الأرقام بالعربية)
      2. الأثر التراكمي (بطاقات الأرقام)
      3. المقارنة بين الأعوام (الأشرطة)
@@ -15,6 +16,16 @@
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
+
+  // حماية من «Clickjacking»: إن فُتحت الصفحة داخل إطار (iframe) في موقع آخر نحاول إخراجها
+  // منه، ونُفرغها في كل الأحوال (المتصفحات الحديثة تمنع الإخراج بصمت دون خطأ، فلا يكفي catch).
+  // (GitHub Pages لا تتيح ترويسة frame-ancestors، فهذا البديل.)
+  if (window.top !== window.self) {
+    try { window.top.location = window.self.location; } catch (e) { /* ممنوع: يكفي الإفراغ */ }
+    document.documentElement.textContent = "";
+    return;
+  }
+
   var D = window.RAMADAN_DATA;
   if (!D) return;
   document.documentElement.classList.add("js");
@@ -28,7 +39,7 @@
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (Array.isArray(content)) content.forEach(function (c) { if (c) n.appendChild(c); });
-    else if (content != null) n.textContent = content;
+    else if (content !== null && content !== undefined) n.textContent = content;
     return n;
   }
   // أرقام بفواصل الآلاف (أرقام لاتينية لوضوحها في الإحصاءات، مثل بقية الموقع)
@@ -194,11 +205,6 @@
         honorIcon(),
         el("div", null, [el("b", null, "تميّز الدورة"), el("span", null, c.honor)])
       ]));
-    }
-    if (c.partner) {
-      var pp = el("p", "rm-partner", "بدعم كريم من: ");
-      pp.appendChild(el("b", null, c.partner));
-      body.appendChild(pp);
     }
     panel.appendChild(top);
     panel.appendChild(body);

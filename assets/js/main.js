@@ -38,10 +38,13 @@
   // (‎.js [data-reveal]‎). إن لم يعمل JavaScript تبقى العناصر ظاهرة دون حركة.
   doc.classList.add("js");
 
-  // حماية من «Clickjacking»: إن فُتح الموقع داخل إطار (iframe) في موقع آخر
-  // نخرجه من الإطار. (لا تتيح GitHub Pages ترويسة frame-ancestors، فهذا البديل.)
+  // حماية من «Clickjacking»: إن فُتح الموقع داخل إطار (iframe) في موقع آخر نحاول إخراجه
+  // منه، ونُفرغ الصفحة في كل الأحوال (المتصفحات الحديثة تمنع الإخراج بصمت دون خطأ،
+  // فلا يكفي catch). لا تتيح GitHub Pages ترويسة frame-ancestors، فهذا البديل.
   if (window.top !== window.self) {
-    try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ""; }
+    try { window.top.location = window.self.location; } catch (e) { /* ممنوع: يكفي الإفراغ */ }
+    document.documentElement.textContent = "";
+    return;
   }
 
   // احترام إعداد «تقليل الحركة» في جهاز الزائر: تُعطَّل الحركات والجسيمات.
