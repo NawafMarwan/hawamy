@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <!-- ‎?v=‎ رقم إصدار ملفات هذه الصفحة: ارفعه بعد أي تعديل على CSS أو JS أو data.js. -->
 <link rel="preload" href="/assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ramadan/ramadan.css?v=1">
+<link rel="stylesheet" href="/ramadan/ramadan.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -156,7 +156,9 @@
         <span class="rm-kicker">سنوات من الريادة</span>
         <h2 id="honors-title">مسيرة التميز</h2>
       </header>
-      <ol class="rm-timeline" data-milestones></ol>
+      <!-- السلّم: يبنيه ramadan.js من milestones في data.js (درجات أفقية صاعدة على الشاشات
+           الكبيرة، وأشرطة يزداد عرضها على الجوال). -->
+      <ol class="rm-stairs" data-milestones></ol>
     </div>
   </section>
 
@@ -197,7 +199,7 @@
   </div>
 </footer>
 
-<script src="/ramadan/data.js?v=1"></script>
-<script src="/ramadan/ramadan.js?v=1"></script>
+<script src="/ramadan/data.js?v=2"></script>
+<script src="/ramadan/ramadan.js?v=2"></script>
 </body>
 </html>
