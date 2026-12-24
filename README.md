@@ -44,6 +44,8 @@ zaaqi/                  صفحة «الحلقات النوعية» منسوخة 
                         و«سجل إنجازات المجمع» في قسم منجزاتنا (zaaqi/ach-list.js) يقرأ من data/achievements.js
                         وشعار الحوامي الذهبي في الهيدر والفوتر (images/logo-gold.png و logo-gold-footer.png)
                         وخط Cairo للعناوين من ملفات الموقع المحلية (Amiri وحده من Google Fonts لاسم الشيخ والحديث)
+                        ومنطق الصفحة في zaaqi/app.js والإعلان المؤقت في zaaqi/announce.js (لا سكربتات داخل الصفحة،
+                        ولها CSP خاصة تسمح فقط بـ Google Fonts لخط Amiri وإطارات YouTube و Drive)
 
 ramadan/                صفحة «سجل الأثر» (/ramadan/) لإحصاءات الدورات الرمضانية، موجهة للجهات المانحة.
                         مستقلة تمامًا: هويتها في ramadan.css، وبناؤها في ramadan.js، وكل أرقامها في data.js
