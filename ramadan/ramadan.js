@@ -250,24 +250,118 @@
     renderPanel(courses[0], false);
   }
 
-  /* ── 5. مسيرة التميز: سلّم صاعد ──
-     كل عام درجة؛ --i رقم الدرجة (يحدد ارتفاعها في CSS وتأخير حركة صعودها).
-     القائمة كلها تظهر مرة واحدة (data-reveal على الـ ol) فتصعد الدرجات بالتتابع. */
+  /* ── 5. مسيرة التميز: «سلّم الريادة» ──
+     يحاكي صفحة «سنوات من الريادة» في تصور الدورة 14: شريط ذهبي يصعد قُطريًا على
+     شكل درجات (سطح مائل + واجهة رأسية) وينتهي بسهم، والأعوام مكتوبة على الدرجات،
+     ومن كل درجة خط يصل إلى إنجازاتها (بالتناوب فوق الشريط وتحته).
+
+     الرسم SVG في إحداثيات ثابتة (عرض 1000)، والنصوص عناصر HTML فوقه بنِسب مئوية
+     من نفس الإحداثيات، فيتحجّم كل شيء معًا. مصمم لخمس درجات (يتسع لستّ).
+     على الجوال تُخفى النصوص الجانبية ويظهر السلّم وحده وتحته قائمة الإنجازات.
+
+     الهندسة: الحافة العليا للشريط خط متعرج: مائل (DX, DY) ثم رأسي (RISE)…
+     والحافة السفلى نفسها مزاحة بالمتجه OFF، فكل قطعة متوازي أضلاع. */
   (function renderMilestones() {
-    var list = document.querySelector("[data-milestones]");
-    if (!list) return;
-    list.style.setProperty("--n", D.milestones.length);
-    D.milestones.forEach(function (m, i) {
-      var ul = el("ul", "rm-step__list");
-      (m.items || []).forEach(function (t) { ul.appendChild(el("li", null, t)); });
-      var li = el("li", "rm-step" + (i === D.milestones.length - 1 ? " is-peak" : ""), [
-        el("div", "rm-step__text", [ul]),
-        el("div", "rm-step__tread", [el("span", "rm-step__yr", m.year)])
-      ]);
-      li.style.setProperty("--i", i);
-      list.appendChild(li);
+    var box = document.querySelector("[data-milestones]");
+    if (!box) return;
+    var M = D.milestones, n = M.length;
+    var W = 1000, H = 640, DX = 125, DY = 55, RISE = 42, OFF = [24, 58];
+    var x0 = W - 145 - n * DX, y0 = 560;
+    var ns = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs) {
+      var e = document.createElementNS(ns, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+    function quad(p, q) { // متوازي أضلاع بين قطعة الحافة العليا ونسختها المزاحة
+      return [p, q, [q[0] + OFF[0], q[1] + OFF[1]], [p[0] + OFF[0], p[1] + OFF[1]]]
+        .map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join(" ");
+    }
+    var pct = function (v, of) { return (v / of * 100).toFixed(2) + "%"; };
+    var angle = -Math.atan2(DY, DX) * 180 / Math.PI;
+
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "rm-ladder__svg", "aria-hidden": "true" });
+    var defs = svgEl("defs", {});
+    var g1 = svgEl("linearGradient", { id: "rmTread", x1: "0", y1: "0", x2: "0", y2: "1" });
+    g1.appendChild(svgEl("stop", { offset: "0", "stop-color": "#ecdfc3" }));
+    g1.appendChild(svgEl("stop", { offset: "1", "stop-color": "#dcc79f" }));
+    var g2 = svgEl("linearGradient", { id: "rmRiser", x1: "0", y1: "0", x2: "1", y2: "0" });
+    g2.appendChild(svgEl("stop", { offset: "0", "stop-color": "#cdb284" }));
+    g2.appendChild(svgEl("stop", { offset: "1", "stop-color": "#e2d0aa" }));
+    defs.appendChild(g1); defs.appendChild(g2); svg.appendChild(defs);
+
+    var overlay = el("div", "rm-ladder__notes");
+    var list = el("ol", "rm-ladder__list");
+
+    M.forEach(function (m, i) {
+      var p = [x0 + i * DX, y0 - i * (DY + RISE)];       // بداية سطح الدرجة (الحافة العليا)
+      var q = [p[0] + DX, p[1] - DY];                     // نهايته
+      var g = svgEl("g", { class: "rm-ladder__step" });
+      g.style.setProperty("--i", i);
+      g.appendChild(svgEl("polygon", { points: quad(p, q), fill: "url(#rmTread)" }));
+      if (i < n - 1) {                                    // الواجهة الرأسية إلى الدرجة التالية
+        g.appendChild(svgEl("polygon", { points: quad(q, [q[0], q[1] - RISE]), fill: "url(#rmRiser)" }));
+      } else {                                            // القمة: رأس سهم
+        var a1 = [q[0] - OFF[0] * .35, q[1] - OFF[1] * .35];
+        var a2 = [q[0] + OFF[0] * 1.35, q[1] + OFF[1] * 1.35];
+        var mid = [q[0] + OFF[0] / 2, q[1] + OFF[1] / 2];
+        var len = Math.hypot(DX, DY), tip = [mid[0] + DX / len * 62, mid[1] - DY / len * 62];
+        g.appendChild(svgEl("polygon", { points: [a1, tip, a2].map(function (t) { return t.join(","); }).join(" "), fill: "url(#rmTread)" }));
+      }
+      // العام مكتوبًا على سطح الدرجة بميلها
+      var c = [p[0] + DX / 2 + OFF[0] / 2, p[1] - DY / 2 + OFF[1] / 2];
+      var t = svgEl("text", { x: c[0].toFixed(1), y: c[1].toFixed(1), class: "rm-ladder__yr", transform: "rotate(" + angle.toFixed(1) + " " + c[0].toFixed(1) + " " + c[1].toFixed(1) + ")" });
+      t.textContent = m.year;
+      g.appendChild(t);
+
+      // الخط الواصل والنص: الزوجية فوق الشريط (يسارًا)، والفردية تحته (يمينًا)
+      var up = i % 2 === 0;
+      var a = up ? [p[0] + DX / 2, p[1] - DY / 2] : [p[0] + DX / 2 + OFF[0], p[1] - DY / 2 + OFF[1]];
+      var ty = up ? a[1] - 68 : a[1] + 66;
+      var tx = up ? a[0] - 22 : a[0] + 22;
+      var line = svgEl("polyline", { points: a.join(",") + " " + a[0] + "," + ty + " " + tx + "," + ty, class: "rm-ladder__line" });
+      line.style.setProperty("--i", i);
+      svg.appendChild(line);
+      [a, [tx, ty]].forEach(function (pt) {
+        var dot = svgEl("circle", { cx: pt[0], cy: pt[1], r: 3.5, class: "rm-ladder__dot" });
+        dot.style.setProperty("--i", i);
+        svg.appendChild(dot);
+      });
+
+      var ul = el("ul");
+      (m.items || []).forEach(function (s) { ul.appendChild(el("li", null, s)); });
+      var note = el("div", "rm-ladder__note " + (up ? "is-up" : "is-down"), [el("b", null, m.year), ul]);
+      // الصندوق يلتصق بنقطة نهاية الخط ويأخذ عرض محتواه (حتى حد أقصى)
+      if (up) note.style.right = pct(W - (tx - 8), W);
+      else note.style.left = pct(tx + 8, W);
+      note.style.maxWidth = pct(up ? 250 : 260, W);
+      note.style.top = pct(ty, H);
+      note.style.setProperty("--i", i);
+      overlay.appendChild(note);
+
+      list.appendChild(el("li", null, [el("b", null, m.year), ul.cloneNode(true)]));
+      svg.appendChild(g);
     });
-    list.setAttribute("data-reveal", "");
+    // نقل الدرجات قبل الخطوط في ترتيب الرسم (الخطوط فوقها)
+    svg.querySelectorAll(".rm-ladder__step").forEach(function (g) { svg.insertBefore(g, svg.querySelector(".rm-ladder__line")); });
+
+    var head = el("p", "rm-ladder__head", "هذا التاريخ العريق.. نضعه بين أيديكم لنصنع قصة نجاح جديدة");
+    var stage = el("div", "rm-ladder__stage", [svg, overlay]);
+    box.appendChild(head);
+    box.appendChild(stage);
+    box.appendChild(list);
+
+    // على الجوال لا تظهر النصوص الجانبية، فنقصّ مساحة الرسم على السلّم وحده ليكبر.
+    var full = "0 0 " + W + " " + H;
+    var tight = [x0 - 10, y0 - (n - 1) * (DY + RISE) - DY - 50, W - x0 - 50, (n - 1) * (DY + RISE) + DY + OFF[1] + 60];
+    var mq = window.matchMedia("(max-width: 860px)");
+    function fit() {
+      svg.setAttribute("viewBox", mq.matches ? tight.join(" ") : full);
+      stage.style.aspectRatio = mq.matches ? tight[2] + " / " + tight[3] : W + " / " + H;
+    }
+    fit();
+    if (mq.addEventListener) mq.addEventListener("change", fit);
+    box.setAttribute("data-reveal", "");
   })();
 
   /* ── 6. الموازنة: شريط مكدّس بنسب البنود + قائمة بألوانها ── */
