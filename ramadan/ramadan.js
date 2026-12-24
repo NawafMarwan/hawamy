@@ -250,15 +250,24 @@
     renderPanel(courses[0], false);
   }
 
-  /* ── 5. مسيرة التميز ── */
+  /* ── 5. مسيرة التميز: سلّم صاعد ──
+     كل عام درجة؛ --i رقم الدرجة (يحدد ارتفاعها في CSS وتأخير حركة صعودها).
+     القائمة كلها تظهر مرة واحدة (data-reveal على الـ ol) فتصعد الدرجات بالتتابع. */
   (function renderMilestones() {
     var list = document.querySelector("[data-milestones]");
     if (!list) return;
-    D.milestones.forEach(function (m) {
-      var li = el("li", null, [el("span", "yr", m.year), el("p", null, m.text)]);
-      li.setAttribute("data-reveal", "");
+    list.style.setProperty("--n", D.milestones.length);
+    D.milestones.forEach(function (m, i) {
+      var ul = el("ul", "rm-step__list");
+      (m.items || []).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      var li = el("li", "rm-step" + (i === D.milestones.length - 1 ? " is-peak" : ""), [
+        el("div", "rm-step__text", [ul]),
+        el("div", "rm-step__tread", [el("span", "rm-step__yr", m.year)])
+      ]);
+      li.style.setProperty("--i", i);
       list.appendChild(li);
     });
+    list.setAttribute("data-reveal", "");
   })();
 
   /* ── 6. الموازنة: شريط مكدّس بنسب البنود + قائمة بألوانها ── */
