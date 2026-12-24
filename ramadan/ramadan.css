@@ -305,13 +305,13 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 
 /* ── 9. الفوتر ── */
 .rm-footer { background: var(--ink); color: rgba(243, 239, 228, .8); padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
-.rm-footer__in { display: flex; align-items: center; gap: 20px; }
+/* الفوتر في المنتصف: الشعار فوق، والنصوص تحته */
+.rm-footer__in { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .rm-footer img { width: 84px; flex: none; }
 .rm-footer p { margin: 2px 0; }
 .rm-footer__name { color: #fff; font-weight: 700; font-size: 15px; }
 .rm-footer a { color: var(--brass-soft); text-decoration: none; }
 .rm-footer a:hover { text-decoration: underline; }
-@media (max-width: 560px) { .rm-footer__in { flex-direction: column; text-align: center; } }
 
 /* ── 10. الحركة: الإخفاء قبل الظهور لا يعمل إلا إذا أضاف ramadan.js الصنف js،
    فلو تعطّل السكربت يبقى كل المحتوى ظاهرًا. ── */
