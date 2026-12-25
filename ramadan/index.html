@@ -28,7 +28,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>سجل الأثر — الدورات الرمضانية المكثفة | مجمع حلقات جامع الحوامي</title>
-<meta name="description" content="سجل الأثر: إحصاءات الدورات الرمضانية المكثفة في مجمع حلقات جامع الحوامي من 1440هـ إلى 1447هـ — الطلاب، والأوجه المسمّعة، والخاتمون، ومسيرة التميز، والموازنة.">
+<meta name="description" content="سجل الأثر: نتائج الدورة الرمضانية المكثفة 1447هـ في مجمع حلقات جامع الحوامي — الطلاب، والأوجه المسمّعة، والخاتمون، ومسيرة التميز، والموازنة.">
 <link rel="canonical" href="https://www.hawamy.org/ramadan/">
 <meta name="theme-color" content="#10302f">
 <meta name="format-detection" content="telephone=no">
@@ -36,7 +36,7 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="مجمع حلقات جامع الحوامي">
 <meta property="og:title" content="سجل الأثر — الدورات الرمضانية المكثفة">
-<meta property="og:description" content="ثمانية أعوام من الدورات القرآنية المكثفة في رمضان: الأرقام والأثر ومسيرة التميز.">
+<meta property="og:description" content="نتائج الدورة الرمضانية المكثفة 1447هـ: الأرقام والأثر والصور ومسيرة التميز.">
 <meta property="og:url" content="https://www.hawamy.org/ramadan/">
 <meta property="og:image" content="https://www.hawamy.org/assets/img/brand/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <!-- ‎?v=‎ رقم إصدار ملفات هذه الصفحة: ارفعه بعد أي تعديل على CSS أو JS أو data.js. -->
 <link rel="preload" href="/assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ramadan/ramadan.css?v=7">
+<link rel="stylesheet" href="/ramadan/ramadan.css?v=8">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -59,7 +59,7 @@
     </span>
     <nav class="rm-nav" aria-label="أقسام الصفحة">
       <a href="#summary">الملخص</a>
-      <a href="#courses">الدورات</a>
+      <a href="#course">الدورة</a>
       <a href="#photos">الصور</a>
       <a href="#honors">التميز</a>
       <a href="#budget">الموازنة</a>
@@ -82,63 +82,38 @@
     </div>
     <div class="rm-wrap rm-hero__in">
       <img class="rm-hero__logo" src="/assets/img/brand/logo-full.webp" alt="شعار مجمع حلقات جامع الحوامي" width="220" height="220">
-      <p class="rm-eyebrow">الدورات الرمضانية المكثفة · 1440 – 1447هـ</p>
+      <p class="rm-eyebrow">الدورة الرمضانية المكثفة · 1447هـ</p>
       <h1>سجل الأثر</h1>
-      <p class="rm-lead">عشرون يومًا من رمضان، يُنجز فيها الطالب ما يعادل ثلاثة أشهر من أيامه المعتادة. هذا سجلّ أرقامها كما وثّقتها التقارير الختامية لكل دورة.</p>
+      <p class="rm-lead">عشرون يومًا من رمضان، يُنجز فيها الطالب ما يعادل ثلاثة أشهر من أيامه المعتادة. هذا سجلّ آخر دوراتنا كما وثّقه تقريرها الختامي.</p>
       <a class="rm-cta" href="#summary">استعرض الأرقام
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   </section>
 
-  <!-- ════════ 1) الأثر التراكمي: يُحسب من data.js ════════ -->
+  <!-- ════════ 1) أرقام الدورة: من course.kpis في data.js ════════ -->
   <section class="rm-sec" id="summary" aria-labelledby="summary-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
-        <span class="rm-kicker">الأثر التراكمي</span>
-        <h2 id="summary-title">ما حققته الدورات الموثّقة</h2>
-        <p data-summary-note></p>
+        <span class="rm-kicker">رمضان 1447هـ</span>
+        <h2 id="summary-title">ما تحقق في عشرين يومًا</h2>
       </header>
       <div class="rm-kpis" data-kpis></div>
     </div>
   </section>
 
-  <!-- ════════ 2) المقارنة بين الأعوام: أشرطة الطلاب والأوجه ════════ -->
-  <section class="rm-sec rm-sec--tint" aria-labelledby="trend-title">
+  <!-- ════════ 2) تفاصيل الدورة: تبنيها ramadan.js من course في data.js ════════ -->
+  <section class="rm-sec rm-sec--tint" id="course" aria-labelledby="course-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
-        <span class="rm-kicker">نموّ مستمر</span>
-        <h2 id="trend-title">الدورات عامًا بعد عام</h2>
+        <span class="rm-kicker">التقرير الختامي</span>
+        <h2 id="course-title">تفاصيل الدورة</h2>
       </header>
-      <div class="rm-trends">
-        <figure class="rm-chart" data-reveal>
-          <figcaption>عدد الطلاب</figcaption>
-          <ol class="rm-bars" data-trend="students"></ol>
-        </figure>
-        <figure class="rm-chart" data-reveal>
-          <figcaption>الأوجه المسمّعة</figcaption>
-          <ol class="rm-bars" data-trend="faces"></ol>
-          <p class="rm-foot">* «أكثر من»: الرقم كما ورد مقرّبًا في التقرير.</p>
-        </figure>
-      </div>
+      <article class="rm-panel" data-panel aria-labelledby="course-title"></article>
     </div>
   </section>
 
-  <!-- ════════ 3) تفاصيل كل دورة: أزرار الأعوام + لوحة التفاصيل ════════
-       الأزرار تبنى من البيانات (role=tab)، واللوحة تعاد كتابتها عند الاختيار. -->
-  <section class="rm-sec" id="courses" aria-labelledby="courses-title">
-    <div class="rm-wrap">
-      <header class="rm-head" data-reveal>
-        <span class="rm-kicker">التقارير الختامية</span>
-        <h2 id="courses-title">تفاصيل كل دورة</h2>
-        <p>اختر العام لعرض ملخص تقريره.</p>
-      </header>
-      <div class="rm-years" role="tablist" aria-label="أعوام الدورات" data-years></div>
-      <article class="rm-panel" role="tabpanel" data-panel aria-live="polite"></article>
-    </div>
-  </section>
-
-  <!-- ════════ 4) منهجية الدورة (نص ثابت من تصور الدورة 14 والتقارير) ════════ -->
+  <!-- ════════ 3) منهجية الدورة (نص ثابت من تصور الدورة 14 والتقارير) ════════ -->
   <section class="rm-sec rm-sec--ink" aria-labelledby="method-title">
     <div class="rm-wrap">
       <header class="rm-head rm-head--light" data-reveal>
@@ -156,7 +131,7 @@
     </div>
   </section>
 
-  <!-- ════════ 5) صور الدورة: يبني gallery.js التصنيفات والشبكة والعارض ════════ -->
+  <!-- ════════ 4) صور الدورة: يبني gallery.js التصنيفات والشبكة والعارض ════════ -->
   <section class="rm-sec rm-sec--tint" id="photos" aria-labelledby="photos-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
@@ -168,7 +143,7 @@
     </div>
   </section>
 
-  <!-- ════════ 6) مسيرة التميز ════════ -->
+  <!-- ════════ 5) مسيرة التميز ════════ -->
   <section class="rm-sec" id="honors" aria-labelledby="honors-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
@@ -180,7 +155,7 @@
     </div>
   </section>
 
-  <!-- ════════ 7) الجانب المالي ════════ -->
+  <!-- ════════ 6) الجانب المالي ════════ -->
   <section class="rm-sec rm-sec--tint" id="budget" aria-labelledby="budget-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
@@ -205,8 +180,8 @@
   </div>
 </footer>
 
-<script src="/ramadan/data.js?v=5"></script>
-<script src="/ramadan/ramadan.js?v=5"></script>
+<script src="/ramadan/data.js?v=6"></script>
+<script src="/ramadan/ramadan.js?v=6"></script>
 <script src="/ramadan/gallery.js?v=1"></script>
 </body>
 </html>
