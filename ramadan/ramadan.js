@@ -7,12 +7,11 @@
    الأقسام:
      0. الحماية من التضمين في إطار
      1. أدوات مساعدة (إنشاء العناصر، تنسيق الأرقام بالعربية)
-     2. الأثر التراكمي (بطاقات الأرقام)
-     3. المقارنة بين الأعوام (الأشرطة)
-     4. تفاصيل كل دورة (أزرار الأعوام + اللوحة)
-     5. مسيرة التميز
-     6. الموازنة
-     7. الحركة: ظهور الأقسام، العدّادات، امتلاء الأشرطة، الشريط العلوي
+     2. أرقام الدورة البارزة
+     3. بطاقة تفاصيل الدورة
+     4. مسيرة التميز
+     5. الموازنة
+     6. الحركة: ظهور الأقسام، العدّادات، امتلاء الأشرطة، الشريط العلوي
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -69,78 +68,27 @@
     }
     requestAnimationFrame(step);
   }
-  function courseName(c) {
-    return c.no ? "الدورة الرمضانية المكثفة " + ordinal(c.no) : "الدورة الرمضانية المكثفة";
-  }
-  function ordinal(n) {
-    var map = { 10: "العاشرة", 11: "الحادية عشرة", 12: "الثانية عشرة", 13: "الثالثة عشرة", 14: "الرابعة عشرة", 15: "الخامسة عشرة", 16: "السادسة عشرة" };
-    return map[n] || "(" + n + ")";
-  }
+  var course = D.course;
 
-  var courses = D.courses.slice().sort(function (a, b) { return b.year - a.year; });
-
-  /* ── 2. الأثر التراكمي ──
-     يُحسب من كل الدورات: مجموع الطلاب والأوجه، ومتوسط الحضور، وعدد المراكز الأولى. */
-  (function renderSummary() {
+  /* ── 2. أرقام الدورة البارزة ── */
+  (function renderKpis() {
     var box = document.querySelector("[data-kpis]");
     if (!box) return;
-    var students = 0, faces = 0, att = [], approx = false;
-    courses.forEach(function (c) {
-      students += c.students;
-      faces += c.faces;
-      if (c.facesApprox) approx = true;
-      if (c.attendance) att.push(c.attendance);
-    });
-    var avgAtt = att.reduce(function (a, b) { return a + b; }, 0) / att.length;
-    var firsts = courses.filter(function (c) { return c.honor && /المركز الأول|وسام/.test(c.honor); }).length;
-    var years = courses.map(function (c) { return c.year; });
-
-    var items = [
-      { v: students, l: "طالبًا استفادوا من الدورات", lead: true },
-      { v: faces, l: "وجهًا مسمَّعًا من كتاب الله", s: approx ? "+" : "" },
-      { v: Math.round(avgAtt * 10) / 10, l: "متوسط نسبة الحضور", s: "%" },
-      { v: courses.length, l: "دورات موثّقة بتقارير ختامية" },
-      { v: firsts, l: "دورات نالت مركزًا أول أو وسام تميز" }
-    ];
-    items.forEach(function (it) {
-      var card = el("div", "rm-kpi" + (it.lead ? " rm-kpi--lead" : ""), [
-        countNum("rm-kpi__num", it.v, it.s),
-        el("span", "rm-kpi__label", it.l)
+    course.kpis.forEach(function (k, i) {
+      var card = el("div", "rm-kpi" + (i === 0 ? " rm-kpi--lead" : ""), [
+        countNum("rm-kpi__num", k[0], k[2]),
+        el("span", "rm-kpi__label", k[1])
       ]);
       card.setAttribute("data-reveal", "");
       box.appendChild(card);
     });
-    var note = document.querySelector("[data-summary-note]");
-    if (note) note.textContent = "حصيلة الدورات من " + Math.min.apply(null, years) + "هـ إلى " + Math.max.apply(null, years) + "هـ، كل دورة 20 يومًا من شهر رمضان.";
   })();
 
-  /* ── 3. المقارنة بين الأعوام ──
-     كل شريط نسبته من أعلى قيمة؛ أعلى عام يُلوَّن بالنحاسي. الترتيب زمني تصاعدي. */
-  function renderTrend(key) {
-    var list = document.querySelector('[data-trend="' + key + '"]');
-    if (!list) return;
-    var chrono = courses.slice().sort(function (a, b) { return a.year - b.year; });
-    var max = Math.max.apply(null, chrono.map(function (c) { return c[key]; }));
-    chrono.forEach(function (c) {
-      var fill = el("span", "fill");
-      fill.setAttribute("data-w", (c[key] / max * 100).toFixed(1));
-      var approx = key === "faces" && c.facesApprox;
-      var li = el("li", c[key] === max ? "is-top" : "", [
-        el("span", "yr", c.year + "هـ"),
-        el("span", "track", [fill]),
-        el("span", "val", (approx ? "+" : "") + fmt(c[key]) + (approx ? "*" : ""))
-      ]);
-      li.setAttribute("aria-label", c.year + "هـ: " + (approx ? "أكثر من " : "") + fmt(c[key]));
-      list.appendChild(li);
-    });
+  /* ── 3. بطاقة تفاصيل الدورة ── */
+  function ordinal(n) {
+    var map = { 14: "الرابعة عشرة", 15: "الخامسة عشرة", 16: "السادسة عشرة", 17: "السابعة عشرة", 18: "الثامنة عشرة" };
+    return map[n] || "(" + n + ")";
   }
-  renderTrend("students");
-  renderTrend("faces");
-
-  /* ── 4. تفاصيل كل دورة ── */
-  var yearsBox = document.querySelector("[data-years]");
-  var panel = document.querySelector("[data-panel]");
-
   function honorIcon() {
     var ns = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
@@ -156,107 +104,52 @@
     return svg;
   }
 
-  function renderPanel(c, animate) {
-    panel.textContent = "";
-    // الرأس: الاسم والسنة وعدد الأيام
-    var top = el("div", "rm-panel__top", [
+  (function renderPanel() {
+    var panel = document.querySelector("[data-panel]");
+    if (!panel) return;
+    // الرأس: الاسم والشعار وعدد الأيام
+    panel.appendChild(el("div", "rm-panel__top", [
       el("div", null, [
-        el("h3", null, courseName(c)),
-        el("p", null, "رمضان " + c.year + "هـ" + (c.title ? " · " + c.title : ""))
+        el("h3", null, "الدورة الرمضانية المكثفة " + ordinal(course.no)),
+        el("p", null, "رمضان " + course.year + "هـ" + (course.title ? " · " + course.title : ""))
       ]),
-      el("div", "rm-panel__badge", [el("b", null, String(c.days)), el("span", null, "يومًا")])
+      el("div", "rm-panel__badge", [el("b", null, String(course.days)), el("span", null, "يومًا")])
+    ]));
+
+    var body = el("div", "rm-panel__body", [
+      el("div", "rm-core", course.stats.map(function (s) {
+        return el("div", null, [countNum("", s[0], s[2]), el("span", null, s[1])]);
+      }))
     ]);
-    // الأرقام الأساسية ثم الإضافية
-    var core = el("div", "rm-core");
-    function cell(v, label, suffix, key) {
-      var d = el("div", key ? "is-key" : "", [countNum("", v, suffix), el("span", null, label)]);
-      core.appendChild(d);
-    }
-    cell(c.students, "طالبًا", "", true);
-    cell(c.faces, "وجهًا مسمَّعًا", c.facesApprox ? "+" : "", true);
-    if (c.attendance) cell(c.attendance, "نسبة الحضور", "%");
-    cell(c.halaqat, "حلقة");
-    (c.stats || []).forEach(function (s) { cell(s[0], s[1], s[2] || ""); });
-
-    var body = el("div", "rm-panel__body", [core]);
-
-    // التوزيعات (أشرطة)
-    if (c.groups && c.groups.length) {
-      var groups = el("div", "rm-groups");
-      c.groups.forEach(function (g) {
-        var max = Math.max.apply(null, g.rows.map(function (r) { return r[1]; }));
-        var ul = el("ul");
-        g.rows.forEach(function (r) {
+    // التوزيعات (أشرطة طولها منسوب إلى أكبر قيمة)
+    var groups = el("div", "rm-groups");
+    course.groups.forEach(function (g) {
+      var max = Math.max.apply(null, g.rows.map(function (r) { return r[1]; }));
+      groups.appendChild(el("div", "rm-group", [
+        el("h4", null, g.title),
+        el("ul", null, g.rows.map(function (r) {
           var fill = el("span", "fill");
           fill.setAttribute("data-w", (r[1] / max * 100).toFixed(1));
-          ul.appendChild(el("li", null, [
+          return el("li", null, [
             el("span", "nm", r[0]),
             el("span", "ct", fmt(r[1]) + " " + g.unit),
             el("span", "track", [fill]),
             r[2] ? el("span", "note", r[2]) : null
-          ]));
-        });
-        groups.appendChild(el("div", "rm-group", [el("h4", null, g.title), ul]));
-      });
-      body.appendChild(groups);
-    }
-    if (c.honor) {
+          ]);
+        }))
+      ]));
+    });
+    body.appendChild(groups);
+    if (course.honor) {
       body.appendChild(el("div", "rm-honor", [
         honorIcon(),
-        el("div", null, [el("b", null, "تميّز الدورة"), el("span", null, c.honor)])
+        el("div", null, [el("b", null, "تميّز الدورة"), el("span", null, course.honor)])
       ]));
     }
-    panel.appendChild(top);
     panel.appendChild(body);
-    panel.setAttribute("aria-label", courseName(c) + " " + c.year + "هـ");
+  })();
 
-    // عند التبديل بين الأعوام: حركة دخول، وتشغيل العدادات والأشرطة.
-    // (في أول عرض يتولاها مراقب الظهور في القسم 7 عند وصول الزائر للقسم.)
-    if (!animate) return;
-    panel.classList.remove("is-swap");
-    void panel.offsetWidth; // إعادة تشغيل الحركة
-    panel.classList.add("is-swap");
-    panel.querySelectorAll("[data-count]").forEach(function (n) { n.setAttribute("data-done", ""); runCount(n); });
-    requestAnimationFrame(function () {
-      panel.querySelectorAll(".fill[data-w]").forEach(function (f) { f.style.width = f.getAttribute("data-w") + "%"; });
-    });
-  }
-
-  if (yearsBox && panel) {
-    var buttons = [];
-    courses.forEach(function (c, i) {
-      var b = el("button", "rm-year", c.year + "هـ");
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", i === 0 ? "true" : "false");
-      b.tabIndex = i === 0 ? 0 : -1;
-      b.addEventListener("click", function () { select(i, false); });
-      yearsBox.appendChild(b);
-      buttons.push(b);
-    });
-    // التنقل بالأسهم بين الأعوام (معيار tablist)
-    yearsBox.addEventListener("keydown", function (e) {
-      var cur = buttons.indexOf(document.activeElement);
-      if (cur < 0) return;
-      var next = null;
-      if (e.key === "ArrowLeft") next = (cur + 1) % buttons.length;       // RTL: اليسار = التالي
-      if (e.key === "ArrowRight") next = (cur - 1 + buttons.length) % buttons.length;
-      if (e.key === "Home") next = 0;
-      if (e.key === "End") next = buttons.length - 1;
-      if (next !== null) { e.preventDefault(); select(next, true); }
-    });
-    function select(i, focus) {
-      buttons.forEach(function (b, j) {
-        b.setAttribute("aria-selected", j === i ? "true" : "false");
-        b.tabIndex = j === i ? 0 : -1;
-      });
-      if (focus) buttons[i].focus();
-      renderPanel(courses[i], true);
-    }
-    renderPanel(courses[0], false);
-  }
-
-  /* ── 5. مسيرة التميز: «سلّم الريادة» ──
+  /* ── 4. مسيرة التميز: «سلّم الريادة» ──
      يحاكي صفحة «سنوات من الريادة» في تصور الدورة 14: شريط ذهبي يصعد قُطريًا على
      شكل درجات (سطح مائل + واجهة رأسية) وينتهي بسهم، والأعوام مكتوبة على الدرجات،
      ومن كل درجة خط يصل إلى إنجازاتها (بالتناوب فوق الشريط وتحته).
@@ -370,7 +263,7 @@
     box.setAttribute("data-reveal", "");
   })();
 
-  /* ── 6. الموازنة: شريط مكدّس بنسب البنود + قائمة بألوانها ── */
+  /* ── 5. الموازنة: شريط مكدّس بنسب البنود + قائمة بألوانها ── */
   (function renderBudgets() {
     var box = document.querySelector("[data-budgets]");
     if (!box) return;
@@ -402,10 +295,10 @@
     });
   })();
 
-  /* ── 7. الحركة ── */
+  /* ── 6. الحركة ── */
 
   // ظهور العناصر عند التمرير، وتشغيل عداداتها وأشرطتها مرة واحدة
-  var targets = document.querySelectorAll("[data-reveal], .rm-chart, .rm-panel");
+  var targets = document.querySelectorAll("[data-reveal], .rm-panel");
   function activate(node) {
     node.classList.add("is-in");
     node.querySelectorAll("[data-count]:not([data-done])").forEach(function (n) {
