@@ -10,6 +10,7 @@
   الملفات:
     data.js      ← كل الأرقام (المصدر الوحيد للبيانات؛ عدّل هنا فقط).
     ramadan.js   ← يبني الأقسام من البيانات + العدّادات وحركة الظهور.
+    gallery.js   ← معرض صور الدورة (الصور في photos/ وتصنيفها داخل الملف).
     ramadan.css  ← الهوية والألوان والتنسيق.
   الخط (Cairo) والشعار من ملفات الموقع نفسه: /assets/fonts و /assets/img/brand.
 
@@ -44,7 +45,7 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <!-- ‎?v=‎ رقم إصدار ملفات هذه الصفحة: ارفعه بعد أي تعديل على CSS أو JS أو data.js. -->
 <link rel="preload" href="/assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ramadan/ramadan.css?v=6">
+<link rel="stylesheet" href="/ramadan/ramadan.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -59,6 +60,7 @@
     <nav class="rm-nav" aria-label="أقسام الصفحة">
       <a href="#summary">الملخص</a>
       <a href="#courses">الدورات</a>
+      <a href="#photos">الصور</a>
       <a href="#honors">التميز</a>
       <a href="#budget">الموازنة</a>
     </nav>
@@ -154,7 +156,19 @@
     </div>
   </section>
 
-  <!-- ════════ 5) مسيرة التميز ════════ -->
+  <!-- ════════ 5) صور الدورة: يبني gallery.js التصنيفات والشبكة والعارض ════════ -->
+  <section class="rm-sec rm-sec--tint" id="photos" aria-labelledby="photos-title">
+    <div class="rm-wrap">
+      <header class="rm-head" data-reveal>
+        <span class="rm-kicker">رمضان 1447هـ</span>
+        <h2 id="photos-title">من أجواء الدورة</h2>
+        <p>اضغط على أي صورة لتكبيرها.</p>
+      </header>
+      <div data-gallery></div>
+    </div>
+  </section>
+
+  <!-- ════════ 6) مسيرة التميز ════════ -->
   <section class="rm-sec" id="honors" aria-labelledby="honors-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
@@ -166,7 +180,7 @@
     </div>
   </section>
 
-  <!-- ════════ 6) الجانب المالي ════════ -->
+  <!-- ════════ 7) الجانب المالي ════════ -->
   <section class="rm-sec rm-sec--tint" id="budget" aria-labelledby="budget-title">
     <div class="rm-wrap">
       <header class="rm-head" data-reveal>
@@ -193,5 +207,6 @@
 
 <script src="/ramadan/data.js?v=5"></script>
 <script src="/ramadan/ramadan.js?v=5"></script>
+<script src="/ramadan/gallery.js?v=1"></script>
 </body>
 </html>
