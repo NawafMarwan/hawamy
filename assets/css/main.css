@@ -68,7 +68,8 @@
   --gold: #e1cb94;
   --gold-soft: #efe2c0;
   --gold-deep: #b39556;
-  --gold-text: #8a6f37;
+  --gold-text: #7f652f;   /* ذهبي للنصوص الصغيرة: تباينه 4.5 فأكثر على الخلفيات الفاتحة */
+  --gold-title: #9f8243;  /* ذهبي للعناوين الكبيرة: تباينه 3 فأكثر */
   --olive: #aba77e;
   --olive-soft: #d6d3b8;
   --olive-deep: #6a6743;
@@ -80,7 +81,7 @@
   --paper: #ffffff;
   --ink: #2c2b20;
   --ink-soft: #5c5a48;
-  --ink-mute: #85836f;
+  --ink-mute: #6b6957;
   --night: #24231a;
   --line: rgba(106, 103, 67, 0.16);
 
@@ -332,7 +333,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   content: ""; width: 26px; height: 2px; border-radius: 2px; background: currentColor; opacity: .6;
 }
 .section-title { font-size: clamp(28px, 4.2vw, 44px); font-weight: 900; color: var(--olive-ink); }
-.section-title .accent { color: var(--gold-deep); }
+.section-title .accent { color: var(--gold-title); }
 
 /* =====================================================================
    9. مكونات مشتركة صغيرة
@@ -517,7 +518,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stat-icon { width: 46px; height: 46px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 14px; background: var(--sand); color: var(--gold-deep); }
 .stat-icon svg { width: 24px; height: 24px; }
 .stat-num { font-size: clamp(30px, 3.6vw, 42px); font-weight: 900; line-height: 1.1; color: var(--olive-ink); font-variant-numeric: tabular-nums; }
-.stat-num small { font-size: .55em; font-weight: 800; color: var(--gold-deep); margin-inline-start: 2px; }
+.stat-num small { font-size: .55em; font-weight: 800; color: var(--gold-text); margin-inline-start: 2px; }
 .stat-label { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink-mute); }
 
 /* ---------- من نحن ---------- */
@@ -677,6 +678,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
 }
 .teaser .pattern-bg { position: absolute; inset: 0; opacity: .14; z-index: -1; filter: brightness(2.2); }
+.teaser .eyebrow { color: var(--gold); } /* الخلفية زيتونية داكنة */
 .teaser h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 900; }
 .teaser p { margin-top: 12px; color: rgba(255, 255, 255, .8); font-size: 17.5px; }
 .teaser .btn { margin-top: 26px; }
@@ -766,6 +768,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: clamp(28px, 4vw, 44px);
 }
 .filters.scroll { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 8px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.filters.scroll, #ach-filters { scroll-padding-inline: var(--gutter); } /* حتى لا يلتصق أول زر بحافة الشاشة */
 .filters.scroll::-webkit-scrollbar { display: none; }
 .chip {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px;
