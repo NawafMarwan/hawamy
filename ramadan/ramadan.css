@@ -83,7 +83,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .rm-bar.is-solid { background: rgba(247, 244, 236, .92); color: var(--ink); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .rm-bar__in { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .rm-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-.rm-brand img { width: 36px; height: 36px; }
+.rm-brand img { width: auto; height: 42px; } /* العرض تلقائي حتى لا يتمدد الشعار (نسبته ليست مربعة) */
 .rm-nav { display: flex; gap: 4px; }
 .rm-nav a { text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; opacity: .85; transition: background-color .2s, opacity .2s; }
 .rm-nav a:hover { opacity: 1; background: rgba(168, 132, 82, .16); }
