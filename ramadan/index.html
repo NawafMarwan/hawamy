@@ -14,7 +14,7 @@
     ramadan.css  ← الهوية والألوان والتنسيق.
   الخط (Cairo) والشعار من ملفات الموقع نفسه: /assets/fonts و /assets/img/brand.
 
-  الأقسام التي تبقى هنا نصًّا ثابتًا: الواجهة، ومنهجية الدورة، والفوتر.
+  الأقسام التي تبقى هنا نصًّا ثابتًا: الواجهة، ومنهجية الدورة، والتقارير (reports/)، والفوتر.
   أما [data-*] فارغة هنا ويملؤها ramadan.js.
   ═══════════════════════════════════════════════════════════════════
 -->
@@ -45,7 +45,7 @@
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
 <!-- ‎?v=‎ رقم إصدار ملفات هذه الصفحة: ارفعه بعد أي تعديل على CSS أو JS أو data.js. -->
 <link rel="preload" href="/assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ramadan/ramadan.css?v=8">
+<link rel="stylesheet" href="/ramadan/ramadan.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -63,6 +63,7 @@
       <a href="#photos">الصور</a>
       <a href="#honors">التميز</a>
       <a href="#budget">الموازنة</a>
+      <a href="#reports">التقارير</a>
     </nav>
   </div>
 </header>
@@ -166,6 +167,42 @@
       <div class="rm-budgets" data-budgets></div>
     </div>
   </section>
+
+  <!-- ════════ 7) التقارير القابلة للتنزيل ════════
+       الملفات وأغلفتها في reports/. لإضافة تقرير: ارفع الـ PDF مضغوطًا (أقل من 10 ميجابايت)
+       وصورة غلافه، ثم انسخ بطاقة وعدّل رابطها وعنوانها وعدد صفحاتها وحجمها. -->
+  <section class="rm-sec" id="reports" aria-labelledby="reports-title">
+    <div class="rm-wrap">
+      <header class="rm-head" data-reveal>
+        <span class="rm-kicker">للاطلاع والتنزيل</span>
+        <h2 id="reports-title">التقارير الختامية</h2>
+      </header>
+      <div class="rm-reports">
+        <a class="rm-report" href="/ramadan/reports/hawamy-ramadan-report-1447.pdf" download data-reveal>
+          <img src="/ramadan/reports/1447-cover.webp" alt="" width="720" height="509" loading="lazy">
+          <span class="rm-report__txt">
+            <b>التقرير الختامي 1447هـ</b>
+            <span>الدورة الرابعة عشرة · 34 صفحة</span>
+          </span>
+          <span class="rm-report__btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            تنزيل PDF <small>7.7 ميجابايت</small>
+          </span>
+        </a>
+        <a class="rm-report" href="/ramadan/reports/hawamy-ramadan-report-1446.pdf" download data-reveal>
+          <img src="/ramadan/reports/1446-cover.webp" alt="" width="720" height="509" loading="lazy">
+          <span class="rm-report__txt">
+            <b>التقرير الختامي 1446هـ</b>
+            <span>الدورة الثالثة عشرة · 43 صفحة</span>
+          </span>
+          <span class="rm-report__btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            تنزيل PDF <small>5.3 ميجابايت</small>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ════════ الفوتر: الشعار وبيانات التواصل الرسمية ════════ -->
@@ -182,6 +219,6 @@
 
 <script src="/ramadan/data.js?v=6"></script>
 <script src="/ramadan/ramadan.js?v=6"></script>
-<script src="/ramadan/gallery.js?v=1"></script>
+<script src="/ramadan/gallery.js?v=2"></script>
 </body>
 </html>
