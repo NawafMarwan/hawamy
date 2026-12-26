@@ -128,6 +128,7 @@
   var box = make("dialog", "rm-view");
   box.setAttribute("aria-label", "عارض الصور");
   var view = make("img", "rm-view__img");
+  view.alt = ""; // يُملأ عند فتح صورة
   var close = make("button", "rm-view__btn rm-view__close", "×");
   var prev = make("button", "rm-view__btn rm-view__prev", "›");
   var next = make("button", "rm-view__btn rm-view__next", "‹");
