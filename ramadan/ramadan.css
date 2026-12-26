@@ -295,7 +295,6 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .rm-report__txt span { color: var(--muted); font-size: 15px; }
 .rm-report__btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0 20px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; transition: background-color .25s; }
 .rm-report__btn svg { width: 20px; height: 20px; }
-.rm-report__btn small { font-size: 13px; font-weight: 600; color: var(--brass-soft); }
 .rm-report:hover .rm-report__btn { background: var(--ink-2); }
 
 /* ── 9. الفوتر ── */
