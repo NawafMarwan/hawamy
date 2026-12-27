@@ -284,7 +284,7 @@
         ]));
       });
       var card = el("div", "rm-budget", [
-        el("div", "rm-budget__head", [el("h3", null, bd.label), bd.proposed ? el("span", "rm-tag", "موازنة مقترحة") : null]),
+        el("div", "rm-budget__head", [el("h3", null, bd.label), el("span", "rm-tag", bd.kind === "plan" ? "موازنة مقترحة" : "مصروفات فعلية")]),
         countNum("rm-budget__total", bd.total, "ريال"),
         stack,
         ul,
