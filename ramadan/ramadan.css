@@ -290,7 +290,7 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 /* بطاقات تنزيل التقارير: البطاقة كلها رابط */
 .rm-reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 400px)); justify-content: center; gap: 20px; }
 .rm-report { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; color: var(--ink); text-decoration: none; }
-.rm-report img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.rm-report img { width: 100%; height: auto; aspect-ratio: 720 / 484; object-fit: cover; border-bottom: 1px solid var(--line); }
 .rm-report__txt { padding: 18px 20px 14px; }
 .rm-report__txt b { display: block; font-size: 18px; font-weight: 800; }
 .rm-report__txt span { color: var(--muted); font-size: 15px; }
