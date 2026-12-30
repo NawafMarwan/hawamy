@@ -330,5 +330,7 @@
   }
 
   // منع القائمة اليمنى على الصور (كبقية الموقع)
-  document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+  ["contextmenu", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+  });
 })();

@@ -229,6 +229,13 @@ navToggle.addEventListener('click', function(){
   navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
+/* ============ حماية الصور ============
+   منع القائمة اليمنى والسحب على الصور فقط (بقية الصفحة طبيعية)، ومعها تنسيق img في index.html.
+   تصعّب الحفظ على الزائر العادي، ولا تمنع لقطة الشاشة: لا يتيح ذلك أي متصفح. */
+['contextmenu', 'dragstart'].forEach(function(type){
+  document.addEventListener(type, function(e){ if(e.target.tagName === 'IMG') e.preventDefault(); });
+});
+
 /* ============ عارض الصور ============ */
 var lb = document.getElementById('lightbox');
 document.addEventListener('click', function(e){

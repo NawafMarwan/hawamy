@@ -1,6 +1,12 @@
 # robots.txt — تعليمات لمحركات البحث (جوجل وغيرها)
 # Allow: / يسمح بأرشفة كل صفحات الموقع، وسطر Sitemap يدلّها على قائمة الصفحات.
 # ملاحظة: لا تمنع مجلد data/ لأن جوجل يحتاجه ليرى الإنجازات والألبومات.
+# روبوتات الصور: لا تفهرس صور الطلاب (المحتوى المرئي، والدورة الرمضانية، والزعاقي).
+User-agent: Googlebot-Image
+Disallow: /assets/img/media/
+Disallow: /ramadan/
+Disallow: /zaaqi/images/
+
 User-agent: *
 Allow: /
 
