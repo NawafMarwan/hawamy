@@ -39,6 +39,7 @@ assets/img/achievements/  صور الإنجازات
 assets/img/media/       صور الألبومات (WebP: نسخة 1920px ونسخة -thumb بعرض 640px)
 assets/fonts/           خط Cairo (مستضاف محليًا) + ترخيصه OFL.txt
 
+zaaqi/reports/          سجل كل تقارير الحلقات النوعية في صفحة واحدة، من zaaqi/data/ وقائمة ALL_MONTHS في current.js (لا رابط لها من صفحة الزعاقي)
 zaaqi/                  صفحة «الحلقات النوعية» منسوخة كما هي من مستودع every_thing (تصميم مستقل؛ لا تستخدم main.css)
                         إضافات نسخة الحوامي عن الأصل: إعلان «إنجاز جديد» مؤقت (#zqAnnounce، ينتهي 2027-01-02)،
                         و«سجل إنجازات المجمع» في قسم منجزاتنا (zaaqi/ach-list.js) يقرأ من data/achievements.js
