@@ -997,6 +997,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .album-view-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .album-view-head h2 { font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; color: var(--olive-ink); }
 .album-view-head p { font-size: 15px; color: var(--ink-mute); font-weight: 700; }
+.album-view-head p.about { max-width: 62ch; margin-top: 8px; font-size: 16px; font-weight: 500; line-height: 1.9; color: var(--ink); }
 .back-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 800; font-size: 15px; color: var(--olive-ink); transition: background-color .3s, transform .3s var(--ease); }
 .back-btn:hover { background: var(--sand); transform: translateX(4px); }
 .back-btn svg { width: 18px; height: 18px; }
@@ -1021,6 +1022,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .g-item:hover .cap, .g-item.video .cap { opacity: 1; transform: none; }
 .g-item.video::after { opacity: 1; }
 .g-item.wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+/* صور كاملة بلا قص: صفوف متساوية الارتفاع، وعرض كل صورة بحسب نسبتها (--r من media.js).
+   --row الارتفاع التقريبي للصف، و max-width يمنع تضخم آخر صف إن بقيت فيه صورة أو اثنتان. */
+.gallery--full { --row: 230px; display: flex; flex-wrap: wrap; }
+.gallery--full .g-item { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.75); aspect-ratio: var(--r); }
+@media (max-width: 640px) { .gallery--full { --row: 155px; } .gallery--full .g-item { max-width: 100%; } }
 
 .empty {
   text-align: center; padding: clamp(48px, 8vw, 80px) 24px; border-radius: var(--radius-lg); border: 2px dashed var(--olive-soft); background: rgba(255, 255, 255, .5);

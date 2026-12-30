@@ -242,8 +242,9 @@ document.getElementById('lbClose').addEventListener('click', function(){ lb.clos
 lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
 
 /* ============ نصوص الشهر وأرقامه ============ */
-/* صورة الشهر من مجلده، ويمكن استعمال صورة من شهر آخر بكتابة مجلده: '2025-12/album-01.jpg' */
-function monthImg(file){ return 'images/' + (file.indexOf('/') > -1 ? file : M.id + '/' + file); }
+/* صورة الشهر من مجلده، ويمكن استعمال صورة من شهر آخر بكتابة مجلده: '2025-12/album-01.jpg'،
+   أو صورة مشتركة من موقع الحوامي بمسار يبدأ بـ '../assets/' */
+function monthImg(file){ return file.indexOf('../') === 0 ? file : 'images/' + (file.indexOf('/') > -1 ? file : M.id + '/' + file); }
 function setCount(id, n){ var el = document.getElementById(id); el.dataset.count = n; el.textContent = fmt(n); }
 function renderMonth(){
   var T = monthTotals(), totalS = T.students, totalH = T.hifz, totalM = T.mur;
@@ -315,13 +316,21 @@ function videoEmbedUrl(url){
 }
 function renderMedia(){
   var videos = (M.videos || []).filter(function(v){ return videoEmbedUrl(v.url); });
-  var photos = M.photos || [];
+  var photos = M.photos || [], events = M.events || [];
   document.getElementById('videoBlock').hidden = !videos.length;
   document.getElementById('photoBlock').hidden = !photos.length;
-  document.getElementById('navMedia').parentNode.hidden = !videos.length && !photos.length;
+  document.getElementById('navMedia').parentNode.hidden = !videos.length && !photos.length && !events.length;
   document.getElementById('videoGrid').innerHTML = videos.map(function(v){
     return '<div class="video-card reveal"><iframe src="'+videoEmbedUrl(v.url)+'" title="'+escAttr(v.title || 'مقطع من الحلقات')+'" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>' +
       (v.title ? '<p>'+v.title+'</p>' : '') + '</div>';
+  }).join('');
+  // مناسبات الشهر: عنوان ووصف ثم صورها كاملة بلا قص (w و h لازمان لحساب النسبة)
+  document.getElementById('eventBlocks').innerHTML = events.map(function(ev){
+    return '<div class="media-block"><div class="sub-head"><h3>'+ev.title+'</h3><div class="rule"></div></div>' +
+      '<div class="event-info"><b>'+ev.date+'</b><p>'+ev.text+'</p></div>' +
+      '<div class="event-grid">' + ev.photos.map(function(ph){
+        return '<button style="--r:'+(ph.w/ph.h)+'" data-lightbox="'+monthImg(ph.src)+'" data-caption="'+escAttr(ev.title)+'"><img src="'+monthImg(ph.thumb)+'" alt="'+escAttr(ev.title)+'" loading="lazy" width="'+ph.w+'" height="'+ph.h+'"></button>';
+      }).join('') + '</div></div>';
   }).join('');
   document.getElementById('photoGrid').innerHTML = photos.map(function(ph){
     return '<button class="reveal" data-lightbox="'+monthImg(ph.src)+'" data-caption="'+escAttr(ph.caption || '')+'"><img src="'+monthImg(ph.src)+'" alt="'+escAttr(ph.caption || 'صورة من الحلقات')+'" loading="lazy"'+(ph.pos ? ' style="object-position:'+ph.pos+'"' : '')+'></button>';
