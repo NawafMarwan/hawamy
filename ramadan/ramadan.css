@@ -376,3 +376,6 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* لا تُطبع صور الطلاب ولا تُحفظ مع الصفحة PDF */
+@media print { [data-gallery], .rm-view { display: none !important; } }

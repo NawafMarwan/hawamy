@@ -10,6 +10,8 @@
      الموقع و Google Fonts (لـ Amiri)، والإطارات لمقاطع YouTube (بلا تتبّع) و Google Drive فقط.
      التنسيق الداخلي (<style> و style="") مسموح لأن الصفحة مبنية عليه، ولا يُشغّل شيفرة. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://drive.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; upgrade-insecure-requests">
+<!-- لا تظهر صور الطلاب في «بحث الصور» بجوجل (الصفحة نفسها تبقى في البحث) -->
+<meta name="robots" content="noimageindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -424,6 +426,11 @@ main{ position:relative; z-index:1; }
 .event-grid button:hover img{ transform:scale(1.04); }
 @media (max-width:640px){ .event-grid{ --row:155px; gap:9px; } .event-grid button{ max-width:100%; } }
 .chart-note{ font-size:12.5px; color:var(--ink-soft); font-weight:600; }
+
+/* حماية الصور من الحفظ السهل (مع contextmenu و dragstart في app.js): لا سحب ولا تحديد ولا قائمة
+   الضغط المطوّل في آيفون، ولا تظهر صور الطلاب عند الطباعة أو الحفظ PDF */
+img{ -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+@media print{ .hc-photo img, .photo-grid, .event-grid, dialog.lightbox{ display:none !important; } }
 
 /* ===== Lightbox ===== */
 dialog.lightbox{ border:none; padding:0; background:transparent; max-width:min(92vw,1100px); max-height:92vh; }
@@ -913,7 +920,7 @@ footer{
 </dialog>
 
 <script src="data/current.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="announce.js?v=1"></script>
 <script src="../data/achievements.js"></script>
 <script src="ach-list.js"></script>
