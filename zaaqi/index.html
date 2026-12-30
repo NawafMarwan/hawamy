@@ -308,7 +308,7 @@ main{ position:relative; z-index:1; }
 .plan-ico svg{ width:16px; height:16px; }
 .plan-ico.hifz{ background:var(--sky-tint); color:var(--blue-deep); }
 .plan-ico.mur{ background:var(--lime-tint); color:var(--lime-deep); }
-.plan-row span{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); }
+.plan-row div span{ display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); }
 .plan-row p{ margin:0; font-size:14px; color:var(--ink); line-height:1.6; }
 
 /* ===== Stats ===== */
@@ -449,7 +449,15 @@ footer{
 .reveal.in-view{ opacity:1; transform:none; }
 
 /* ===== Responsive ===== */
+/* شهر مراجعة بلا حفظ (يضيف app.js الصنف review-only إلى body): تختفي عناصر الحفظ وتتوزع البقية على العرض */
+.review-only .for-hifz{ display:none; }
+.review-only .hc-stats{ grid-template-columns:repeat(2,1fr); }
+.review-only .hc-stats div:nth-child(2) b{ color:var(--blue-deep); }
+.review-only .kpi-grid{ grid-template-columns:repeat(4,1fr); }
+.review-only .insights{ grid-template-columns:repeat(2,1fr); }
 @media (max-width:1020px){
+  .review-only .kpi-grid{ grid-template-columns:repeat(2,1fr); }
+  .review-only .insights{ grid-template-columns:1fr; }
   .kpi-grid{ grid-template-columns:repeat(3,1fr); }
   .insights{ grid-template-columns:1fr; }
 }
@@ -495,6 +503,7 @@ footer{
 @media (max-width:560px){
   .kpi-grid{ grid-template-columns:repeat(2,1fr); }
   .kpi-card.feature{ grid-column:1/-1; }
+  .review-only .kpi-card.feature{ grid-column:auto; }   /* أربع بطاقات: 2×2 بلا فراغ */
   .halaqa-grid{ grid-template-columns:minmax(0,1fr); }
   .bar-row{ grid-template-columns:96px 1fr 44px; gap:8px; }
   .pair-row{ grid-template-columns:96px minmax(0,1fr); gap:8px; }
@@ -807,7 +816,7 @@ footer{
 
     <div class="kpi-grid">
       <div class="kpi-card feature reveal"><div class="kpi-num" id="kpiStudents"></div><div class="kpi-label">إجمالي الطلاب</div></div>
-      <div class="kpi-card reveal"><div class="kpi-num" id="kpiHifz"></div><div class="kpi-label">إجمالي أوجه الحفظ</div></div>
+      <div class="kpi-card reveal for-hifz"><div class="kpi-num" id="kpiHifz"></div><div class="kpi-label">إجمالي أوجه الحفظ</div></div>
       <div class="kpi-card reveal"><div class="kpi-num" id="kpiMur"></div><div class="kpi-label">إجمالي أوجه المراجعة</div></div>
       <div class="kpi-card reveal"><div class="kpi-num" id="kpiHalaqat"></div><div class="kpi-label">حلقات</div></div>
       <div class="kpi-card reveal"><div class="kpi-num" id="kpiTeachers"></div><div class="kpi-label">معلمين</div></div>
@@ -827,8 +836,8 @@ footer{
 
     <div class="panel reveal">
       <div class="panel-head">
-        <div class="panel-title"><span class="dot"></span>أوجه الحفظ والمراجعة في كل حلقة</div>
-        <div class="legend"><span><i style="background:var(--blue)"></i>الحفظ</span><span><i style="background:var(--lime)"></i>المراجعة</span></div>
+        <div class="panel-title"><span class="dot"></span><span>أوجه <span class="for-hifz">الحفظ و</span>المراجعة في كل حلقة</span></div>
+        <div class="legend for-hifz"><span><i style="background:var(--blue)"></i>الحفظ</span><span><i style="background:var(--lime)"></i>المراجعة</span></div>
       </div>
       <div class="bars" id="pairBars"></div>
     </div>
@@ -894,7 +903,7 @@ footer{
 </dialog>
 
 <script src="data/current.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script src="announce.js?v=1"></script>
 <script src="../data/achievements.js"></script>
 <script src="ach-list.js"></script>

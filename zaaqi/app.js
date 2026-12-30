@@ -25,12 +25,15 @@ var LEVEL_NAMES = ['','الأول','الثاني','الثالث','الرابع',
 
 /* الإجماليات: تُجمع من الحلقات، إلا إذا ذكر ملف الشهر الإجماليات المطبوعة في التقرير (totals) فتُعتمد */
 function monthTotals(){
-  var sum = function(k){ return HALAQAT.reduce(function(s,h){ return s + h[k]; }, 0); };
+  var sum = function(k){ return HALAQAT.reduce(function(s,h){ return s + (h[k] || 0); }, 0); };
   var t = (M && M.totals) || {};
   return { students: t.students != null ? t.students : sum('students'),
            hifz: t.hifz != null ? t.hifz : sum('hifz'),
            mur: t.mur != null ? t.mur : sum('mur') };
 }
+/* شهر مراجعة: تقرير بلا أوجه حفظ (تُحذف hifz و hifzPlan من كل الحلقات في ملف الشهر)،
+   فتختفي خانات الحفظ من البطاقات والإحصائيات بدل أن تظهر أصفارًا. */
+function hasHifz(){ return HALAQAT.some(function(h){ return h.hifz != null; }); }
 function fmt(n){ return Number(n).toLocaleString('en-US', { maximumFractionDigits:1 }); }
 function countWord(n, one, two, few, many){
   var r = n % 100;
@@ -85,11 +88,11 @@ function cardHtml(h){
       '<div class="hc-people"><div><span>المعلم</span><b>'+h.teacher+'</b></div><div><span>المشرف</span><b>'+h.sup+'</b></div></div>' +
       '<div class="hc-stats">' +
         '<div><b>'+h.students+'</b><span>'+studentsWord(h.students)+'</span></div>' +
-        '<div><b>'+fmt(h.hifz)+'</b><span>أوجه الحفظ</span></div>' +
+        (h.hifz != null ? '<div><b>'+fmt(h.hifz)+'</b><span>أوجه الحفظ</span></div>' : '') +
         '<div><b>'+fmt(h.mur)+'</b><span>أوجه المراجعة</span></div>' +
       '</div>' +
       '<div class="hc-plan">' +
-        '<div class="plan-row"><span class="plan-ico hifz">'+ICON_HIFZ+'</span><div><span>منهج الحفظ</span><p>'+h.hifzPlan+'</p></div></div>' +
+        (h.hifzPlan ? '<div class="plan-row"><span class="plan-ico hifz">'+ICON_HIFZ+'</span><div><span>منهج الحفظ</span><p>'+h.hifzPlan+'</p></div></div>' : '') +
         '<div class="plan-row"><span class="plan-ico mur">'+ICON_MUR+'</span><div><span>منهج المراجعة</span><p>'+h.murPlan+'</p></div></div>' +
       '</div>' +
     '</div></article>';
@@ -126,11 +129,11 @@ function renderStats(){
       '<div class="bar-val">'+h.students+'</div></div>';
   }).join('');
 
-  var maxF = Math.max.apply(null, HALAQAT.map(function(h){ return Math.max(h.hifz, h.mur); }));
+  var maxF = Math.max.apply(null, HALAQAT.map(function(h){ return Math.max(h.hifz || 0, h.mur); }));
   document.getElementById('pairBars').innerHTML = HALAQAT.map(function(h){
     return '<div class="pair-row"><div class="bar-name" title="'+halaqaTitle(h)+'">'+barLabel(h)+'</div>' +
       '<div class="pair-bars">' +
-        '<div class="pair-line"><div class="bar-track"><div class="bar-fill" data-w="'+(h.hifz/maxF*100)+'"></div></div><div class="bar-val">'+fmt(h.hifz)+'</div></div>' +
+        (h.hifz != null ? '<div class="pair-line"><div class="bar-track"><div class="bar-fill" data-w="'+(h.hifz/maxF*100)+'"></div></div><div class="bar-val">'+fmt(h.hifz)+'</div></div>' : '') +
         '<div class="pair-line mur"><div class="bar-track"><div class="bar-fill" data-w="'+(h.mur/maxF*100)+'"></div></div><div class="bar-val">'+fmt(h.mur)+'</div></div>' +
       '</div></div>';
   }).join('');
@@ -156,10 +159,13 @@ function renderStats(){
   var topH = HALAQAT.slice().sort(function(a,b){ return b.hifz - a.hifz; })[0];
   var topM = HALAQAT.slice().sort(function(a,b){ return b.mur - a.mur; })[0];
   var T = monthTotals(), totalS = T.students, totalH = T.hifz, totalM = T.mur;
+  var avgM = Math.round(totalM/totalS), withHifz = hasHifz();
   document.getElementById('insights').innerHTML =
-    '<div class="insight reveal"><span>الأعلى في أوجه الحفظ</span><b>'+halaqaTitle(topH)+'</b><p>الحلقة '+ORD_NAMES[topH.ord]+'، المستوى '+LEVEL_NAMES[topH.level]+': <strong>'+fmt(topH.hifz)+'</strong> '+facesWord(topH.hifz)+'.</p></div>' +
+    (!withHifz ? '' : '<div class="insight reveal"><span>الأعلى في أوجه الحفظ</span><b>'+halaqaTitle(topH)+'</b><p>الحلقة '+ORD_NAMES[topH.ord]+'، المستوى '+LEVEL_NAMES[topH.level]+': <strong>'+fmt(topH.hifz)+'</strong> '+facesWord(topH.hifz)+'.</p></div>') +
     '<div class="insight reveal"><span>الأعلى في أوجه المراجعة</span><b>'+halaqaTitle(topM)+'</b><p>الحلقة '+ORD_NAMES[topM.ord]+'، المستوى '+LEVEL_NAMES[topM.level]+': <strong>'+fmt(topM.mur)+'</strong> '+facesWord(topM.mur)+'.</p></div>' +
-    '<div class="insight reveal"><span>متوسط الطالب الواحد</span><b>نحو '+Math.round(totalH/totalS)+' '+facesWord(Math.round(totalH/totalS))+' حفظًا</b><p>ونحو <strong>'+Math.round(totalM/totalS)+'</strong> '+facesWord(Math.round(totalM/totalS))+' مراجعةً، على مستوى الحلقات كلها.</p></div>';
+    '<div class="insight reveal"><span>متوسط الطالب الواحد</span>' + (withHifz
+      ? '<b>نحو '+Math.round(totalH/totalS)+' '+facesWord(Math.round(totalH/totalS))+' حفظًا</b><p>ونحو <strong>'+avgM+'</strong> '+facesWord(avgM)+' مراجعةً، على مستوى الحلقات كلها.</p>'
+      : '<b>نحو '+avgM+' '+facesWord(avgM)+' مراجعةً</b><p>على مستوى الحلقات كلها.</p>') + '</div>';
 }
 function animateBars(container){
   requestAnimationFrame(function(){
@@ -247,6 +253,7 @@ function renderMonth(){
   var nLevels = levels.filter(function(v,i){ return levels.indexOf(v) === i; }).length;
   var minL = Math.min.apply(null, levels), maxL = Math.max.apply(null, levels);
 
+  document.body.classList.toggle('review-only', !hasHifz());   // تنسيقه في index.html (شهر المراجعة)
   document.getElementById('heroPeriod').textContent = 'تقرير شهر ' + M.label;
   document.querySelectorAll('.month-label').forEach(function(el){ el.textContent = M.label; });
   document.getElementById('levelsCount').textContent = nLevels;
