@@ -4,6 +4,7 @@
    - halaqat: ترتيب ord وأسماء الحلقات كتقرير نوفمبر (لم يذكر التقرير أسماء حلقات المستويات 1 و2 و3)،
      والصور من مجلد أكتوبر images/2026-10/ لعدم وجود صور جديدة.
    - achievements: وسام الشكر المستلم في ديسمبر (صورته في images/announce/).
+   - events: مناسبات الشهر بصورها (صور التكريم مشتركة مع موقع الحوامي، فمسارها ../assets/ ولا تُنسخ هنا).
    - photos: صور ألبوم الحلقات المحفوظة في مجلد ديسمبر 2025.
    - videos: روابط المقاطع ([] = لا مقطع لهذا الشهر بعد).
 */
@@ -30,6 +31,37 @@ window.MONTH_DATA = {
       text: 'بحمد الله وتوفيقه، حصل المجمع على <strong>وسام الشكر</strong> من <strong>جمعية مكنون</strong> لتميزه في مسابقة وسام مكنون لعام 1447هـ، في فئة المجمعات التعليمية.',
       images: [
         { src:'announce/maknon-thanks-medal-1447.webp', caption:'وسام الشكر من جمعية مكنون — مجمع تعليمي لعام 1447هـ', w:420, h:747 }
+      ]
+    }
+  ],
+
+  events: [
+    {
+      title: 'تكريم الطلاب المثاليين',
+      date: 'الخميس 15 رجب 1448هـ، الموافق 24 ديسمبر 2026م',
+      text: 'كرّم مجمع حلقات جامع الحوامي بحي منفوحة طلابه المثاليين في حلقات العصر، تقديرًا لتميّزهم وتشجيعًا لهم على مواصلة المسيرة مع كتاب الله.',
+      photos: [
+        { src:'../assets/img/media/honoring-1448/01.webp', thumb:'../assets/img/media/honoring-1448/01-thumb.webp', w:1600, h:1200 },
+        { src:'../assets/img/media/honoring-1448/02.webp', thumb:'../assets/img/media/honoring-1448/02-thumb.webp', w:1600, h:1200 },
+        { src:'../assets/img/media/honoring-1448/03.webp', thumb:'../assets/img/media/honoring-1448/03-thumb.webp', w:1600, h:900 },
+        { src:'../assets/img/media/honoring-1448/04.webp', thumb:'../assets/img/media/honoring-1448/04-thumb.webp', w:1600, h:900 },
+        { src:'../assets/img/media/honoring-1448/05.webp', thumb:'../assets/img/media/honoring-1448/05-thumb.webp', w:1600, h:1200 },
+        { src:'../assets/img/media/honoring-1448/06.webp', thumb:'../assets/img/media/honoring-1448/06-thumb.webp', w:1600, h:1200 },
+        { src:'../assets/img/media/honoring-1448/07.webp', thumb:'../assets/img/media/honoring-1448/07-thumb.webp', w:1600, h:1200 },
+        { src:'../assets/img/media/honoring-1448/08.webp', thumb:'../assets/img/media/honoring-1448/08-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/09.webp', thumb:'../assets/img/media/honoring-1448/09-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/10.webp', thumb:'../assets/img/media/honoring-1448/10-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/11.webp', thumb:'../assets/img/media/honoring-1448/11-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/12.webp', thumb:'../assets/img/media/honoring-1448/12-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/13.webp', thumb:'../assets/img/media/honoring-1448/13-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/14.webp', thumb:'../assets/img/media/honoring-1448/14-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/15.webp', thumb:'../assets/img/media/honoring-1448/15-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/16.webp', thumb:'../assets/img/media/honoring-1448/16-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/17.webp', thumb:'../assets/img/media/honoring-1448/17-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/18.webp', thumb:'../assets/img/media/honoring-1448/18-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/19.webp', thumb:'../assets/img/media/honoring-1448/19-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/20.webp', thumb:'../assets/img/media/honoring-1448/20-thumb.webp', w:1200, h:1600 },
+        { src:'../assets/img/media/honoring-1448/21.webp', thumb:'../assets/img/media/honoring-1448/21-thumb.webp', w:1200, h:1600 }
       ]
     }
   ],

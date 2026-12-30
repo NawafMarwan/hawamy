@@ -10,6 +10,8 @@
        (المعرّف هو الجزء بعد v= في رابط يوتيوب، أو بعد youtu.be/)
 
    occasion: مفتاح من قائمة occasions أدناه (يمكن إضافة مناسبات جديدة).
+   about: (اختياري) وصف قصير يظهر أعلى الألبوم عند فتحه.
+   full: (اختياري) true يعرض كل صورة كاملة بنسبتها بلا قص، ويلزم معه w و h لكل صورة.
    year: السنة الهجرية، أو 0 للمقاطع العامة (تظهر أولًا تحت «عن المجمع»).
    ========================================================= */
 window.HAWAMY_MEDIA = {
@@ -25,6 +27,39 @@ window.HAWAMY_MEDIA = {
     daily: "الحلقات واليوميات"
   },
   albums: [
+    {
+      id: "honoring-1448",
+      title: "تكريم الطلاب المثاليين",
+      about: "كرّم مجمع حلقات جامع الحوامي بحي منفوحة طلابه المثاليين في حلقات العصر، تقديرًا لتميّزهم وتشجيعًا لهم على مواصلة المسيرة مع كتاب الله.",
+      occasion: "honoring",
+      year: 1448,
+      date: "الخميس 15 رجب 1448هـ، الموافق 24 ديسمبر 2026م",
+      cover: "assets/img/media/honoring-1448/01-thumb.webp",
+      full: true,
+      items: [
+        { type: "image", src: "assets/img/media/honoring-1448/01.webp", thumb: "assets/img/media/honoring-1448/01-thumb.webp", w: 1600, h: 1200 },
+        { type: "image", src: "assets/img/media/honoring-1448/02.webp", thumb: "assets/img/media/honoring-1448/02-thumb.webp", w: 1600, h: 1200 },
+        { type: "image", src: "assets/img/media/honoring-1448/03.webp", thumb: "assets/img/media/honoring-1448/03-thumb.webp", w: 1600, h: 900 },
+        { type: "image", src: "assets/img/media/honoring-1448/04.webp", thumb: "assets/img/media/honoring-1448/04-thumb.webp", w: 1600, h: 900 },
+        { type: "image", src: "assets/img/media/honoring-1448/05.webp", thumb: "assets/img/media/honoring-1448/05-thumb.webp", w: 1600, h: 1200 },
+        { type: "image", src: "assets/img/media/honoring-1448/06.webp", thumb: "assets/img/media/honoring-1448/06-thumb.webp", w: 1600, h: 1200 },
+        { type: "image", src: "assets/img/media/honoring-1448/07.webp", thumb: "assets/img/media/honoring-1448/07-thumb.webp", w: 1600, h: 1200 },
+        { type: "image", src: "assets/img/media/honoring-1448/08.webp", thumb: "assets/img/media/honoring-1448/08-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/09.webp", thumb: "assets/img/media/honoring-1448/09-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/10.webp", thumb: "assets/img/media/honoring-1448/10-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/11.webp", thumb: "assets/img/media/honoring-1448/11-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/12.webp", thumb: "assets/img/media/honoring-1448/12-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/13.webp", thumb: "assets/img/media/honoring-1448/13-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/14.webp", thumb: "assets/img/media/honoring-1448/14-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/15.webp", thumb: "assets/img/media/honoring-1448/15-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/16.webp", thumb: "assets/img/media/honoring-1448/16-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/17.webp", thumb: "assets/img/media/honoring-1448/17-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/18.webp", thumb: "assets/img/media/honoring-1448/18-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/19.webp", thumb: "assets/img/media/honoring-1448/19-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/20.webp", thumb: "assets/img/media/honoring-1448/20-thumb.webp", w: 1200, h: 1600 },
+        { type: "image", src: "assets/img/media/honoring-1448/21.webp", thumb: "assets/img/media/honoring-1448/21-thumb.webp", w: 1200, h: 1600 }
+      ]
+    },
     {
       id: "intro-video",
       title: "التعريف بمجمع حلقات جامع الحوامي",

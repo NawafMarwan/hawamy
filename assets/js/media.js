@@ -176,12 +176,14 @@
 
   // شبكة صور/مقاطع. captionFallback: نص يظهر في العارض للصور التي ليس لها تعليق
   // (اسم الألبوم والمناسبة).
-  function galleryGrid(items, captionFallback) {
-    var g = el("div", "gallery");
+  // full: كل صورة كاملة بنسبتها بلا قص (تحتاج w و h في البيانات)، والتوزيع في main.css (‎.gallery--full).
+  function galleryGrid(items, captionFallback, full) {
+    var g = el("div", "gallery" + (full ? " gallery--full" : ""));
     g.setAttribute("data-stagger", "0.05");
     items.forEach(function (it, i) {
       var b = el("button", "g-item" + (it.type === "youtube" ? " video wide" : ""));
       b.type = "button";
+      if (full && it.w) b.style.setProperty("--r", it.w / it.h);
       b.setAttribute("data-reveal", "zoom");
       b.setAttribute("aria-label", (it.type === "youtube" ? "تشغيل: " : "عرض: ") + (it.caption || captionFallback || ""));
       b.appendChild(lazyImg(thumbOf(it), it.caption || captionFallback));
@@ -235,6 +237,7 @@
     var t = el("div");
     t.appendChild(el("h2", null, a.title));
     t.appendChild(el("p", null, (DATA.occasions[a.occasion] || "") + " · " + (a.date || a.year + "هـ") + " · " + a.items.length + " عنصر"));
+    if (a.about) t.appendChild(el("p", "about", a.about));
     var back = el("button", "back-btn");
     back.type = "button";
     back.innerHTML = I.back;
@@ -247,7 +250,7 @@
     head.appendChild(t);
     head.appendChild(back);
     root.appendChild(head);
-    root.appendChild(galleryGrid(a.items, a.title + (DATA.occasions[a.occasion] ? " · " + DATA.occasions[a.occasion] : "")));
+    root.appendChild(galleryGrid(a.items, a.title + (DATA.occasions[a.occasion] ? " · " + DATA.occasions[a.occasion] : ""), a.full));
   }
 
   // نقطة البداية لكل إعادة رسم: تقرر ماذا يُعرض حسب الرابط والتبويب.
